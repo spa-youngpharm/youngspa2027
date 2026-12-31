@@ -9,7 +9,7 @@ window.CONTENT = {
 
   place: "대한약사회관 4층 강당",
   address: "서울 서초구 효령로 194",
-  target: "2027년 약사 국가시험 응시자 등 신규 약사",
+  target: "2027년 약사 국가시험 응시자 등 새내기 약사",
   gift: "도시락, 웰컴 키트",
   tel: "02-581-1001",
   host: "지수인 청년약사이사", // 사회
@@ -39,17 +39,17 @@ window.CONTENT = {
            잠그지 않은 원본 PDF는 저장소에 올리지 마세요. tools/lock.html에서 잠근 파일만 올립니다.
      note: 자료를 공유할 수 없을 때 안내 문구. 예) "공유가 어려워요. 강연을 촬영해 주세요" */
   program: [
-    { time: "16:00 ~ 16:30", title: "접수", desc: "" },
-    { time: "16:30 ~ 16:40", title: "개회", desc: "", speaker: "김위학", role: "서울특별시약사회 회장" },
+    { time: "16:00 ~ 16:30", title: "접수", desc: "참석자 등록 및 도시락 배부" },
+    { time: "16:30 ~ 16:40", title: "오프닝 및 인사말", desc: "", speaker: "김위학", role: "서울특별시약사회 회장" },
     { part: "1부", time: "16:40 ~ 18:20" },
-    { time: "16:40 ~ 17:10", title: "법률 실전 특강", desc: "", speaker: "김문관", short: "김문관 국장", role: "서울특별시약사회 사무국 국장 / 전문위원", talk: true, bio: "", file: "" },
-    { time: "17:10 ~ 17:40", title: "K뷰티 강연", desc: "", speaker: "김정은", short: "김정은 이사", people: [["김정은", "K-뷰티이사"]], talk: true, bio: "", file: "" },
-    { time: "17:40 ~ 18:20", title: "AI 활용 강의", desc: "", speaker: "김명규 교수", role: "이화여자대학교 약학대학", talk: true, bio: "", file: "" },
-    { time: "18:20 ~ 18:40", title: "단체사진촬영 / BREAK TIME", rest: true },
-    { part: "2부", time: "18:40 ~ 20:30" },
-    { time: "18:40 ~ 19:10", title: "약사회 이야기", desc: "연수교육, 청년약사 활동 소개", speaker: "이경희, 여인준", short: "이경희 본부장, 여인준 이사", people: [["이경희", "약바로쓰기운동본부장"], ["여인준", "청년약사이사"]], talk: true, bio: "", file: "" },
-    { time: "19:10 ~ 20:30", title: "REAL 새내기약사", desc: "직속 선배가 전하는 실전 1년. 산업, 병원, 약국", speaker: "청년약사위원회", role: "", talk: true, bio: "", file: "" },
-    { time: "20:30 ~ 21:00", title: "클로징", aside: "2부 전체 정리, 폐회, 만족도 조사 안내", speaker: "김병주, 지수인", people: [["김병주", "부회장"], ["지수인", "청년약사이사"]] }
+    { time: "16:40 ~ 17:10", title: "법률 실전 특강", desc: "약사 첫 해, 꼭 알아야 할 실무 법률", speaker: "김문관", short: "김문관 국장", role: "서울특별시약사회 사무국 국장 / 전문위원", talk: true, bio: "", file: "" },
+    { time: "17:10 ~ 17:40", title: "K-뷰티", desc: "약사가 주목해야 할 K뷰티 트렌드와 '뷰티상담'을 해야 하는 이유", speaker: "김정은", short: "김정은 이사", people: [["김정은", "K-뷰티이사"]], talk: true, bio: "", file: "" },
+    { time: "17:40 ~ 18:20", title: "AI 활용 강의", desc: "생성형 AI를 활용한 환자 관리 및 복약지도", speaker: "김명규 교수", role: "이화여자대학교 약학대학", talk: true, bio: "", file: "" },
+    { time: "18:20 ~ 18:40", title: "BREAK TIME", rest: true },
+    { part: "2부", time: "18:40 ~ 20:50" },
+    { time: "18:40 ~ 19:10", title: "약사회 이야기", desc: "약사회 소개 및 청년약사 현안", speaker: "이경희, 여인준", short: "이경희 본부장, 여인준 이사", people: [["이경희", "약바로쓰기운동본부장"], ["여인준", "청년약사이사"]], talk: true, bio: "", file: "" },
+    { time: "19:10 ~ 20:50", title: "Real 새내기 약사", desc: "직속 선배가 전하는 실전 1년", speaker: "이수비, 권나윤, 신현수", short: "이수비 위원, 권나윤 부위원장, 신현수 부위원장", people: [["이수비", "청년약사위원 (병원약사)"], ["권나윤", "부위원장 (산업약사)"], ["신현수", "부위원장 (약국약사)"]], talk: true, bio: "", file: "" },
+    { time: "20:50 ~ 21:00", title: "폐회", desc: "" }
   ],
 
   /* 후원사: 로고 파일을 img/sponsors 폴더에 올리고 한 줄씩 추가하세요.
