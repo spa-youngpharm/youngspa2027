@@ -25,11 +25,22 @@
   // 링크: 비어 있으면 숨기고, 행사가 끝나면 신청 버튼도 숨김
   document.querySelectorAll("[data-link]").forEach(a => {
     const url = C[a.dataset.link];
+    if (a.dataset.link === "chatUrl" && !(url && C.date && Date.now() >= new Date(`${C.date}T00:00:00+09:00`).getTime())) {
+      a.href = "#join";
+      a.setAttribute("role", "button");
+      a.setAttribute("aria-haspopup", "dialog");
+      a.onclick = e => { e.preventDefault(); $("soon").showModal(); };
+      a.onkeydown = e => { if (e.key === " ") { e.preventDefault(); a.click(); } };
+      return;
+    }
     if (!url || (a.dataset.link === "applyUrl" && over)) { a.hidden = true; return; }
     a.href = url;
     if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
     if (a.dataset.link === "applyUrl" && (C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime()))) a.textContent = "신청 마감";
   });
+
+  $("soonclose").onclick = () => $("soon").close();
+  $("soon").addEventListener("click", e => { if (e.target === $("soon")) $("soon").close(); });
 
   // 약봉투
   const fact = (name, main, extra) => {

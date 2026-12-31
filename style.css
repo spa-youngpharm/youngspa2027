@@ -229,3 +229,4 @@ mark{padding:1px 4px;color:#c9302a;font-weight:800;background:linear-gradient(tr
 .field input[data-bad]:not([type=checkbox]),[data-bad] .picks input:not(:checked)+span,[data-bad] .chips:not(.schools) input:not(:checked)+span,[data-bad] .pickbtn:not(.on){background:#ffe9e7}
 .agree:has(.check [data-bad]) .check{padding-inline:12px;margin-left:-12px;background:#ffe9e7;border-radius:10px;box-shadow:inset 0 0 0 2px #c9302a}
 .left{display:inline-block;margin-left:4px;padding:0 7px;border:1.5px solid #c9302a;border-radius:7px;color:#c9302a;background:#fff;font-size:12px;font-weight:700;line-height:1.5;vertical-align:1px;white-space:nowrap}
+#soon{width:min(380px,calc(100vw - 36px));text-align:center}#soon h3{font-size:21px;line-height:1.45}#soon p{text-wrap:balance;margin:10px 0 20px;font-size:14px}#soon a:not(.btn){font-weight:700;white-space:nowrap}
