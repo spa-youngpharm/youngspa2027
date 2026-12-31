@@ -74,6 +74,7 @@
     $("facts").lastChild.append(" ", d);
   }
   row($("facts"), "비용", C.fee && `참가비 ${C.fee}`);
+  if (C.fee) $("facts").lastChild.className = "free";
 
   const limit = C.applyUntil ? `${C.applyUntil}T23:59:59+09:00` : C.date && `${C.date}T${C.end}:00+09:00`;
   const closed = () => C.applyClosed || (limit && Date.now() > new Date(limit).getTime());

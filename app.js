@@ -61,6 +61,7 @@
     $("facts").lastChild.append(" ", el("small", "left", C.applyClosed || left < 0 ? "마감" : left ? `D-${left}` : "D-DAY"));
   }
   fact("비용", C.fee && `참가비 ${C.fee}`);
+  if (C.fee) $("facts").lastChild.className = "free";
   fact("제공", C.gift);
 
   // 프로그램
