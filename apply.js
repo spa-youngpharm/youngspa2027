@@ -4,6 +4,7 @@
 
   // 구글폼 항목 번호. 구글폼에서 질문을 지우고 새로 만들거나 선택지를 바꾸면 여기도 맞춰야 합니다.
   const ENTRY = { agree: "1884265043", name: "1212348438", phone: "1777370932", email: "543794376", who: "1238736983" };
+  // label은 구글폼 선택지와 글자까지 똑같아야 접수됨. 화면 문구(27년 졸업예정)와 달라도 구글폼을 고치기 전에는 바꾸지 말 것
   const WHO = {
     student: { label: "약학대학생 (26년도 졸업예정자)", answer: () => pick("school"), entry: "2128253407", page: 1, title: "출신학교" },
     worker: { label: "근무약사(1~3년차)", answer: () => `${pick("year")} / ${val("pharmacy")}`, entry: "1063433547", page: 2, title: "근무 정보" },
