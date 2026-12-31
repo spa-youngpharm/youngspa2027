@@ -63,6 +63,7 @@
   };
   row($("facts"), "일시", C.date ? `${day(C.date)} ${C.start} ~ ${C.end}` : "날짜 추후 안내");
   row($("facts"), "장소", C.place);
+  if (C.fee) { $("fee").textContent = `참가비 ${C.fee}`; $("fee").hidden = false; }
   row($("facts"), "모집", C.capacity && `선착순 ${C.capacity}명`);
   if (C.applyUntil) {
     row($("facts"), "마감", day(C.applyUntil).replace(/^\d+\. /, ""));

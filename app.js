@@ -60,6 +60,7 @@
     fact("마감", `${m}. ${d}. (${"일월화수목금토"[new Date(end).getUTCDay()]})`);
     $("facts").lastChild.append(" ", el("small", "left", C.applyClosed || left < 0 ? "마감" : left ? `D-${left}` : "D-DAY"));
   }
+  fact("비용", C.fee && `참가비 ${C.fee}`);
   fact("제공", C.gift);
 
   // 프로그램
