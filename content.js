@@ -24,7 +24,7 @@ window.CONTENT = {
   // 모집 인원 (화면에 "선착순 150명"으로 표시. 인원이 차도 자동으로 닫히지 않으니 아래 applyClosed를 true로)
   capacity: 150,
   // 신청 마감일. ""면 날짜 제한 없이 행사 전까지 받음. 예) "2027-01-27"
-  applyUntil: "",
+  applyUntil: "2027-01-27",
   // 선착순이 차면 true로 바꾸세요
   applyClosed: false,
   // 세미나 오픈채팅방 (당일 Q&A, 행사 진행)

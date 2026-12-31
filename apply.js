@@ -63,7 +63,16 @@
   };
   row($("facts"), "일시", C.date ? `${day(C.date)} ${C.start} ~ ${C.end}` : "날짜 추후 안내");
   row($("facts"), "장소", C.place);
-  row($("facts"), "마감", [C.capacity && `선착순 ${C.capacity}명`, C.applyUntil && `늦어도 ${day(C.applyUntil).replace(/^\d+\. /, "")}까지`].filter(Boolean).join(", "));
+  row($("facts"), "모집", C.capacity && `선착순 ${C.capacity}명`);
+  if (C.applyUntil) {
+    row($("facts"), "마감", day(C.applyUntil).replace(/^\d+\. /, ""));
+    // 마감까지 남은 날짜 (한국 시간 기준)
+    const left = Math.round((Date.parse(C.applyUntil) - Math.floor((Date.now() + 9 * 3600000) / 86400000) * 86400000) / 86400000);
+    const d = document.createElement("small");
+    d.className = "left";
+    d.textContent = C.applyClosed || left < 0 ? "마감" : left ? `D-${left}` : "D-DAY";
+    $("facts").lastChild.append(" ", d);
+  }
 
   const limit = C.applyUntil ? `${C.applyUntil}T23:59:59+09:00` : C.date && `${C.date}T${C.end}:00+09:00`;
   const closed = () => C.applyClosed || (limit && Date.now() > new Date(limit).getTime());
