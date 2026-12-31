@@ -63,7 +63,6 @@
   };
   row($("facts"), "일시", C.date ? `${day(C.date)} ${C.start} ~ ${C.end}` : "날짜 추후 안내");
   row($("facts"), "장소", C.place);
-  if (C.fee) { $("fee").textContent = `참가비 ${C.fee}`; $("fee").hidden = false; }
   row($("facts"), "모집", C.capacity && `선착순 ${C.capacity}명`);
   if (C.applyUntil) {
     row($("facts"), "마감", day(C.applyUntil).replace(/^\d+\. /, ""));
@@ -74,6 +73,7 @@
     d.textContent = C.applyClosed || left < 0 ? "마감" : left ? `D-${left}` : "D-DAY";
     $("facts").lastChild.append(" ", d);
   }
+  row($("facts"), "비용", C.fee && `참가비 ${C.fee}`);
 
   const limit = C.applyUntil ? `${C.applyUntil}T23:59:59+09:00` : C.date && `${C.date}T${C.end}:00+09:00`;
   const closed = () => C.applyClosed || (limit && Date.now() > new Date(limit).getTime());
