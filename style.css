@@ -39,7 +39,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--coral);outline-offset:3px
 
 .yellow{background:var(--yellow);border-block:var(--line)}
 .sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-top:8px;font-size:15.5px;font-weight:700}
-#host{margin-left:auto;font-size:14px;font-weight:400}
+#host{margin-left:auto;font-size:15px;font-weight:700;color:#123f9a}
 .table{margin-top:18px;background:#fff;border:var(--line);border-radius:22px;overflow:hidden}
 .table li{display:grid;grid-template-columns:150px 1fr 320px;gap:6px 24px;align-items:center;padding:11px 24px}
 .table li+li{border-top:1px solid #b9cbe0}
@@ -164,7 +164,7 @@ dialog{width:min(520px,calc(100vw - 36px));max-height:80vh;border:var(--line);bo
  body:not(.applypage) :is(.note,figcaption,small,.ask,.bagfoot,details li span){font-size:12px}
  body:not(.applypage) th,body:not(.applypage) td{padding:8px 6px;font-size:12.5px}
  body:not(.applypage) h2{font-size:21px}.steps h3,.files h3{font-size:15px}.blister h3,.guardtext h3,.chat h3{font-size:17px}h4,.mid{font-size:17px}.mid{margin-top:28px}
- .need b,.license dt{font-size:14px}.joinhead .big,#place .big,#materials .big{font-size:17px}.sub{font-size:13px}#host{font-size:12.5px}summary{font-size:15px}
+ .need b,.license dt{font-size:14px}.joinhead .big,#place .big,#materials .big{font-size:17px}.sub{font-size:13px}#host{font-size:13.5px}summary{font-size:15px}
  body:not(.applypage) main .btn{min-height:44px;font-size:15px;padding:6px 18px}
  .bag dt,.bag dd{padding:7px 0;font-size:13px}.bag dd b{font-size:14px}.baghead{font-size:14px}.baghead strong{font-size:17px}.hero .name{font-size:18px}
  .band{padding-block:30px}.guard{padding-bottom:0}.steps li::before{width:34px;height:34px;margin-bottom:8px;font-size:17px}.steps{gap:16px}.steps li{padding-top:12px}
