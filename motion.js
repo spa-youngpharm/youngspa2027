@@ -1,4 +1,5 @@
-/* 화면에 보이는 순간 한 번 움직이는 효과: D-day에 형광펜 긋기, 모집 줄의 신청 마감 도장 찍기
+/* 화면에 보이는 순간 한 번 움직이는 효과: D-day에 형광펜 긋기, 모집 줄의 신청 마감 도장 찍기,
+   프로그램 1부와 2부 펼치기
    움직임 줄이기를 켠 사용자에게는 움직임 없이 바로 보여줌 */
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const seen = new IntersectionObserver(list => list.forEach(e => {
@@ -7,4 +8,41 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     seen.unobserve(e.target);
   }), { threshold: 0.4, rootMargin: "0px 0px -30% 0px" });
   document.querySelectorAll("#dday, .left, .full .stamp").forEach(n => { n.classList.add("wait-view"); seen.observe(n); });
+
+  // 프로그램: 1부와 2부를 접어 두었다가 제목 줄이 보이면 펼침. 1부가 다 펼쳐진 뒤에 2부를 살핌
+  const folds = [...document.querySelectorAll("#list .part")].map(part => {
+    const rows = [];
+    for (let n = part.nextElementSibling; n && n.classList.contains("talk"); n = n.nextElementSibling) rows.push(n);
+    rows.forEach(n => n.classList.add("shut"));
+    return { part, rows };
+  });
+  const unfold = async (f, quick) => {
+    const shut = f.rows.filter(n => n.classList.contains("shut"));
+    shut.forEach(n => n.classList.remove("shut"));
+    if (quick) return;
+    const heights = shut.map(n => n.offsetHeight);
+    await Promise.all(shut.map((n, i) => n.animate(
+      [{ height: 0, paddingBlock: 0, opacity: 0, overflow: "hidden" }, { height: `${heights[i]}px`, opacity: 1, overflow: "hidden" }],
+      { duration: 480, delay: i * 160, easing: "cubic-bezier(.3,.7,.2,1)", fill: "backwards" }).finished)).catch(() => {});
+  };
+  const view = new IntersectionObserver(async list => {
+    const e = list[list.length - 1], above = e.boundingClientRect.top < 0;
+    if (!e.isIntersecting && !above) return;
+    view.disconnect();
+    await unfold(folds.shift(), above);
+    if (folds.length) view.observe(folds[0].part);
+  }, { threshold: 0.5, rootMargin: "0px 0px -25% 0px" });
+  if (folds.length) view.observe(folds[0].part);
+  // 메뉴로 건너뛰거나 인쇄할 때는 위치가 어긋나지 않도록 바로 모두 펼침
+  const all = () => { view.disconnect(); folds.splice(0).forEach(f => unfold(f, true)); };
+  document.addEventListener("click", e => { if (e.target.closest('a[href^="#"]')) all(); }, true);
+  addEventListener("beforeprint", all);
+  // 새로고침 등으로 이미 지나친 위치에서 시작하면, 보던 곳이 밀리지 않게 바로 펼침
+  addEventListener("scroll", () => {
+    if (!folds.length || folds[0].part.getBoundingClientRect().bottom >= 0) return;
+    const before = document.documentElement.scrollHeight;
+    all();
+    if (!CSS.supports("overflow-anchor", "auto")) scrollBy({ top: document.documentElement.scrollHeight - before, behavior: "instant" });
+  }, { passive: true });
+  if (location.hash.length > 1) { all(); document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
 }

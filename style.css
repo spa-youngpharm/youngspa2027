@@ -267,3 +267,4 @@ main{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){#top h1:has(.big){animation:none}}
 #materials{background:#d9efff;border-bottom:var(--line)}#mlist li:not(.all){background:#fff}
 #facts .full .end{display:inline-block;white-space:nowrap}
+.table li.shut{display:none}
