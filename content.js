@@ -9,6 +9,7 @@ window.CONTENT = {
 
   place: "대한약사회관 4층 강당",
   address: "서울 서초구 효령로 194",
+  geo: [37.48259, 127.00535], // 위도, 경도. 휴대폰에서 네이버 지도 앱을 이 위치로 엶
   naverUrl: "https://map.naver.com/p/search/%EB%8C%80%ED%95%9C%EC%95%BD%EC%82%AC%ED%9A%8C%EA%B4%80", // 네이버 지도 버튼 주소(대한약사회관 검색). 짧은 naver.me 주소는 안 열린다고 하여 쓰지 않음
   kakaoUrl: "https://kko.to/dAhF8uwMov", // 카카오맵 버튼 주소. 비우면 위 주소로 검색
   googleUrl: "https://maps.app.goo.gl/5FHaHdTUNX1MhsDe6", // 구글 지도 버튼 주소. 비우면 위 주소로 검색
