@@ -71,7 +71,7 @@
     $("facts").lastChild.append(" ", d);
   }
   row($("facts"), "장소", C.place);
-  row($("facts"), "모집", C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime()) ? "신청 마감" : C.waitlist ? "선착순 마감, 예비자 접수 중" : C.capacity && `선착순 ${C.capacity}명`);
+  row($("facts"), "모집", C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime()) ? `${C.capacity ? `선착순 ${C.capacity}명 ` : ""}신청 마감` : C.waitlist ? "선착순 마감, 예비자 접수 중" : C.capacity && `선착순 ${C.capacity}명`);
   row($("facts"), "비용", C.fee && `참가비 ${C.fee}`);
   if (C.fee) $("facts").lastChild.className = "free";
 
