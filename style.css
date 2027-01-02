@@ -297,9 +297,10 @@ main{overflow-x:clip}
 #past{margin-top:22px;border-top:0}#past summary{padding:8px 0 10px}#past .best{background:#fff9c9}
 
 @media(min-width:1101px){.maps{grid-template-columns:repeat(3,auto);gap:10px}.maps .btn{padding-inline:15px}}
-.hl{padding:3px 10px 1px;margin-left:-6px;background:url(img/marker-y.svg) 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl{padding:3px 10px 1px;margin-left:-6px;background:url(img/marker-y.svg?2) 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hl.wait-view{background-size:0 100%}.hl.wait-view.on{background-size:100% 100%;transition:background-size .8s .25s cubic-bezier(.6,0,.2,1)}
 .hlwho{margin-top:6px;font-weight:500}#past .best{position:relative;padding-left:60px}#past .star{position:absolute;left:14px;top:calc(50% - 19px);width:38px;height:38px}
 @media(max-width:560px){.hlwho{font-size:13px}#reviews .big{line-height:1.75}#past .best{padding-left:47px}#past .star{left:8px;top:calc(50% - 17px);width:34px;height:34px}}
 @media(max-width:350px){#reviews .big{font-size:14.5px}}
 .hlwho .hl{padding:2px 10px}.hlwho .hl.wait-view.on{transition-delay:.85s}@media(max-width:560px){.hlwho{line-height:1.9}}
+@media(max-width:560px){.hlwho{font-size:min(13px,calc((100vw - 54px)/27.4));letter-spacing:-.04em;white-space:nowrap}.hlwho .hl{padding-inline:6px}}
