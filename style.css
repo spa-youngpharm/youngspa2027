@@ -325,3 +325,4 @@ main{overflow-x:clip}
 #reviews .quotes{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:560px){#reviews .quotes{gap:16px 9px;padding-inline:2px}#reviews .quotes li{min-height:124px;padding:17px 7px 10px;font-size:13px;word-break:keep-all}#reviews .quotes li::before{width:42px;height:16px}}
 #mlist button.state{font-family:inherit;line-height:inherit;cursor:pointer}#mlist button.state::after{content:"";position:absolute;inset:0;border-radius:11px}#mlist button.state:focus-visible{outline:0}#mlist button.state:focus-visible::after{outline:3px solid var(--blue);outline-offset:3px}
+#reviews .quotes li{white-space:pre-line}
