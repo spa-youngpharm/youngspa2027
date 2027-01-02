@@ -18,6 +18,7 @@ swap(r"<title>.*?</title>", f"<title>{TITLE}</title>\n<meta name=\"robots\" cont
 swap(r'<meta name="description"[^>]*>', f'<meta name="description" content="{TEXT}">')
 swap(r'<meta property="og:title"[^>]*>', f'<meta property="og:title" content="{TITLE}">')
 swap(r'<meta property="og:description"[^>]*>', f'<meta property="og:description" content="{TEXT}">')
+swap(r"img/og-2\.png", "img/og-day.png")
 swap(r"<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- 직접 고치지 마세요. index.html을 고치고 tools/make_day.py로 다시 만듭니다 -->")
 swap(r"<body>", '<body class="daypage">')
 swap(r'href="#top" class="logo"', 'href="#materials" class="logo"')
