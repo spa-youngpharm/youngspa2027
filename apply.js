@@ -4,9 +4,11 @@
 
   // 구글폼 항목 번호. 구글폼에서 질문을 지우고 새로 만들거나 선택지를 바꾸면 여기도 맞춰야 합니다.
   const ENTRY = { agree: "1884265043", name: "1212348438", phone: "1777370932", email: "543794376", who: "1238736983" };
-  // label은 구글폼 선택지와 글자까지 똑같아야 접수됨. 화면 문구(27년도 졸업예정자)와 달라도 구글폼을 고치기 전에는 바꾸지 말 것
+  // label은 구글폼 선택지와 글자까지 똑같아야 접수됨.
+  // old: 구글폼 선택지를 27년도로 바꾸는 동안 쓰는 이전 문구. 두 문구로 한 번씩 보내면 구글폼이 선택지와 맞는 쪽만 받음.
+  // 구글폼이 27년도로 바뀐 것을 확인하면 old는 지울 것
   const WHO = {
-    student: { label: "약학대학생 (26년도 졸업예정자)", answer: () => pick("school"), entry: "2128253407", page: 1, title: "출신학교" },
+    student: { label: "약학대학생 (27년도 졸업예정자)", old: "약학대학생 (26년도 졸업예정자)", answer: () => pick("school"), entry: "2128253407", page: 1, title: "출신학교" },
     worker: { label: "근무약사(1~3년차)", answer: () => `${pick("year")} / ${val("pharmacy")}`, entry: "1063433547", page: 2, title: "근무 정보" },
     etc: { label: "기타", answer: () => pick("kind") === "재학생" ? `재학생 / ${pick("school2")} / ${pick("grade")}` : pick("kind") === "근무약사" ? `근무약사 / ${pick("years")}` : val("reason"), entry: "1934653135", page: 3, title: "기타" }
   };
@@ -176,7 +178,10 @@
     mark("send", "");
     try {
       // 구글폼은 다른 사이트에 결과를 알려주지 않으므로, 여기서는 전송 실패(인터넷 끊김)만 알 수 있습니다.
-      await fetch(`https://docs.google.com/forms/d/e/${C.formId}/formResponse`, { method: "POST", mode: "no-cors", body });
+      for (const label of [w.label, w.old].filter(Boolean)) {
+        body.set(`entry.${ENTRY.who}`, label);
+        await fetch(`https://docs.google.com/forms/d/e/${C.formId}/formResponse`, { method: "POST", mode: "no-cors", body });
+      }
       row($("sum"), "성함", val("name"));
       row($("sum"), "연락처", phone());
       row($("sum"), "이메일", val("email"));
