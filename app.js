@@ -71,10 +71,10 @@
       dd.append(s, " ");
     }
     dd.append(stamp);
-    // 첫 화면 제목 옆의 큰 도장 (같은 내용이 모집 줄에 있어 화면낭독기에서는 생략)
+    // 첫 화면 제목 위에 겹쳐 찍는 큰 도장 (같은 내용이 모집 줄에 있어 화면낭독기에서는 생략)
     const big = el("i", "stamp big", "신청 마감");
     big.setAttribute("aria-hidden", "true");
-    document.querySelector("#top h1 span").append(big);
+    document.querySelector("#top h1").append(big);
   }
   fact("비용", C.fee && `참가비 ${C.fee}`);
   if (C.fee) $("facts").lastChild.className = "free";
