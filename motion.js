@@ -7,7 +7,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     e.target.classList.add("on");
     seen.unobserve(e.target);
   }), { threshold: 0.4, rootMargin: "0px 0px -30% 0px" });
-  document.querySelectorAll("#dday, .left, .full .stamp, .maps .btn").forEach(n => { n.classList.add("wait-view"); seen.observe(n); });
+  document.querySelectorAll("#dday, .left, .full .stamp, .maps").forEach(n => { n.classList.add("wait-view"); seen.observe(n); });
 
   // 제목 옆 큰 도장: 도장 글꼴만 준비되면(늦어도 1초) 그림을 기다리지 않고 바로 찍음.
   // 인스타그램이나 카카오톡 안에서 열면 화면이 뜨기 전에 움직임이 끝나 버리므로 그때만 조금 더 기다림

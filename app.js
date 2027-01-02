@@ -234,6 +234,7 @@
     $("past").open = true;
     C.past.items.forEach(([title, who, best]) => {
       const li = el("li", best ? "best" : "");
+      if (best) li.append(el("strong", "crown", best), " ");
       li.append(el("b", "", title));
       li.append(el("span", "", who));
       $("past").querySelector("ul").append(li);
@@ -261,4 +262,5 @@
   const q = encodeURIComponent(C.address);
   $("naver").href = `https://map.naver.com/p/search/${q}`;
   $("kakao").href = `https://map.kakao.com/?q=${q}`;
+  $("google").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
 }
