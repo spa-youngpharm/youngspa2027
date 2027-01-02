@@ -64,7 +64,7 @@
   $("when").textContent = `${dateText} ${C.start} ~ ${C.end}`;
   if (C.host) {
     const [name, ...role] = C.host.split(" ");
-    $("host").append(el("b", "", `사회 ${name}`), ` ${role.join(" ")}`);
+    $("host").append(el("b", "", `사회: ${name}`), ` ${role.join(" ")}`);
   }
   // "16:40 ~ 17:10"을 시작과 끝으로 나눔 (모바일에서 두 줄로 표시)
   const timeEl = t => {
