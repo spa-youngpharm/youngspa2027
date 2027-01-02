@@ -138,35 +138,44 @@
   const phase = !C.date || Date.now() < at(M.from) ? "before" : Date.now() > at(M.to) + 59999 ? "after" : "open";
   $("mwhen").textContent = C.date ? `${dateText} ${M.from}부터 ${M.to}까지` : "";
   let password = "", target = null;
-  C.program.filter(p => p.talk).forEach(p => {
-    const li = el("li"), info = el("div");
-    info.append(el("h3", "", p.title));
+  const card = (title, files, state, all) => {
+    const li = el("li", all ? "all" : ""), info = el("div");
+    info.append(el("h3", "", title));
     li.append(info);
-    if (!p.note && phase === "open" && p.file) {
-      const b = el("button", "btn small", "자료 받기");
+    if (files.length && phase === "open") {
+      const b = el("button", "btn small", all ? "전체 받기" : "자료 받기");
       b.type = "button";
-      b.setAttribute("aria-label", `${p.title} 자료 받기`);
+      b.setAttribute("aria-label", all ? `강의자료 ${files.length}개 한 번에 받기` : `${title} 자료 받기`);
       b.onclick = () => {
-        target = p;
-        $("lockname").textContent = p.title;
+        target = { files, all };
+        $("lockname").textContent = all ? `강의자료 ${files.length}개 한 번에 받기` : title;
         $("lockmsg").textContent = "";
         $("pw").value = password;
         $("lock").showModal();
       };
       li.append(b);
-    } else li.append(el("span", "state", p.note || { before: "당일 공개", open: "준비 중", after: "다운로드 종료" }[phase]));
+    } else li.append(el("span", "state", state || { before: "당일 공개", open: "준비 중", after: "다운로드 종료" }[phase]));
     $("mlist").append(li);
-  });
+  };
+  const talks = C.program.filter(p => p.talk), ready = p => !p.note && p.file;
+  talks.forEach(p => card(p.title, ready(p) ? [p.file] : [], p.note));
+  // 여러 파일을 따로 내려받으면 휴대폰에서 막히므로, 모두 연 뒤 압축파일 하나로 묶어서 줌
+  card("한 번에 받기", talks.filter(ready).map(p => p.file), "", true);
   $("lockclose").onclick = () => $("lock").close();
   $("lockform").onsubmit = async e => {
     e.preventDefault();
-    const pw = $("pw").value.trim(), p = target;
+    const pw = $("pw").value.trim(), { files, all } = target;
     $("lockgo").disabled = true;
     $("lockmsg").textContent = "파일을 여는 중입니다.";
     try {
-      const res = await fetch(p.file);
-      if (!res.ok) throw new Error("load");
-      const { name, data } = await Lock.open(await res.arrayBuffer(), pw);
+      const opened = [];
+      for (const f of files) {
+        if (all) $("lockmsg").textContent = `파일을 여는 중입니다. (${opened.length + 1}/${files.length})`;
+        const res = await fetch(f);
+        if (!res.ok) throw new Error("load");
+        opened.push(await Lock.open(await res.arrayBuffer(), pw));
+      }
+      const { name, data } = all ? { name: "2027 새내기약사 세미나 강의자료.zip", data: Lock.zip(opened) } : opened[0];
       password = pw;
       const a = el("a");
       a.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
