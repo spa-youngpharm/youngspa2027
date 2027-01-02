@@ -238,3 +238,8 @@ th,td{font-size:17px}br.mo{display:none}
 @media(max-width:360px){body:not(.applypage) tbody :is(th,td){font-size:13px;padding-inline:4px}body:not(.applypage) tbody small{font-size:11px}}
 .locked .field,.locked .field :is(label,legend,h3,p,b){color:#7a8497}.locked .field input:not([type=checkbox]),.locked .picks span,.locked .chips span,.locked .pickbtn{color:#7a8497;background:#e9edf2;border-color:#b3bccb}.locked input::placeholder{color:#a3acbb}.locked .field *,.locked #send:disabled{cursor:not-allowed}.locked .chips input:hover+span{background:#e9edf2}
 .hrs,.wait a,.wait b{white-space:nowrap}
+#mlist{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;border:0}
+#mlist li{flex:0 0 calc((100% - 56px)/5);aspect-ratio:4/3;flex-direction:column;justify-content:center;gap:12px;padding:12px 10px;text-align:center;background:#eaf5ff;border:var(--line);border-radius:16px}
+#mlist .state{max-width:100%;padding:2px 12px;text-align:center;background:#fff;border:1.5px solid var(--blue);border-radius:99px;font-size:13px}
+@media(max-width:1000px){#mlist li{flex-basis:calc((100% - 28px)/3)}}
+@media(max-width:560px){#mlist{gap:10px}#mlist li{flex-basis:calc((100% - 10px)/2);gap:9px;padding:10px 8px;border-radius:14px}#mlist h3{font-size:16px}#mlist .state{font-size:12px}}
