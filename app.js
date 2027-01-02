@@ -81,7 +81,7 @@
     const h = el("h3", "", p.title);
     if (p.aside) h.append(" ", el("small", "", `(${p.aside})`));
     body.append(h);
-    if (p.desc) body.append(el("p", "", p.desc));
+    if (p.desc) body.append(el("p", "desc", p.desc));
     if (p.bio) {
       const more = el("div", "more"), b = el("button", "", "연자 약력");
       b.type = "button";

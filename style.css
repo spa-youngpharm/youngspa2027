@@ -243,3 +243,4 @@ th,td{font-size:17px}br.mo{display:none}
 #mlist .state{max-width:100%;padding:2px 12px;text-align:center;background:#fff;border:1.5px solid var(--blue);border-radius:99px;font-size:13px}
 @media(max-width:1000px){#mlist li{flex-basis:calc((100% - 28px)/3)}}
 @media(max-width:560px){#mlist{gap:10px}#mlist li{flex-basis:calc((100% - 10px)/2);gap:9px;padding:10px 8px;border-radius:14px}#mlist h3{font-size:16px}#mlist .state{font-size:12px}}
+.table p.desc{color:#154193;font-size:16px;font-weight:500}@media(max-width:860px){.table p.desc{font-size:13.5px;line-height:1.45}}

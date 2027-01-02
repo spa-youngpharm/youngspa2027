@@ -47,7 +47,7 @@ window.CONTENT = {
     { time: "16:30 ~ 16:40", title: "오프닝 및 인사말", desc: "", speaker: "김위학", role: "서울특별시약사회 회장" },
     { part: "1부", time: "16:40 ~ 18:20" },
     { time: "16:40 ~ 17:10", title: "법률 실전 특강", desc: "약사 첫 해, 꼭 알아야 할 실무 법률", speaker: "김문관", short: "김문관 국장", role: "서울특별시약사회 사무국 국장 / 전문위원", talk: true, bio: "", file: "" },
-    { time: "17:10 ~ 17:40", title: "K-뷰티 트렌드", desc: "약사가 주목해야 할 K뷰티 트렌드와 '뷰티상담'을 해야 하는 이유", speaker: "김정은", short: "김정은 이사", people: [["김정은", "서울특별시약사회 K-뷰티이사"]], talk: true, bio: "", file: "" },
+    { time: "17:10 ~ 17:40", title: "K-뷰티", desc: "약사가 주목해야 할 K뷰티 트렌드와 '뷰티상담'을 해야 하는 이유", speaker: "김정은", short: "김정은 이사", people: [["김정은", "서울특별시약사회 K-뷰티이사"]], talk: true, bio: "", file: "" },
     { time: "17:40 ~ 18:20", title: "AI 활용 강의", desc: "생성형 AI를 활용한 환자 관리 및 복약지도", speaker: "김명규 교수", role: "이화여자대학교 약학대학", talk: true, bio: "", file: "" },
     { time: "18:20 ~ 18:40", title: "BREAK TIME", rest: true },
     { part: "2부", time: "18:40 ~ 20:30" },
