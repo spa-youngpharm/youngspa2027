@@ -90,6 +90,14 @@
     $("closed").hidden = false;
   };
 
+  // 페이지를 열어 둔 사이 마감됐는지 서버의 최신 content.js에서 다시 확인. 확인하지 못하면 신청을 막지 않음
+  const closedNow = async () => {
+    try {
+      const r = await fetch(`content.js?t=${Date.now()}`, { cache: "no-store", signal: AbortSignal.timeout(4000) });
+      return r.ok && /^\s*applyClosed:\s*true/m.test(await r.text());
+    } catch { return false; }
+  };
+
   // 예비자 접수: 안내를 보여주고, 안내를 본 사람의 신청에는 성함 앞에 [예비]를 붙여 구글폼에서 구분되게 함
   const SEND = C.waitlist ? "예비자로 신청하기" : "신청하기";
   $("send").textContent = SEND;
@@ -185,6 +193,11 @@
     $("send").disabled = true;
     $("send").textContent = "보내는 중";
     mark("send", "");
+    if (await closedNow()) {
+      showClosed();
+      $("closed").scrollIntoView({ block: "center" });
+      return;
+    }
     try {
       // 구글폼은 다른 사이트에 결과를 알려주지 않으므로, 여기서는 전송 실패(인터넷 끊김)만 알 수 있습니다.
       await fetch(`https://docs.google.com/forms/d/e/${C.formId}/formResponse`, { method: "POST", mode: "no-cors", body });
