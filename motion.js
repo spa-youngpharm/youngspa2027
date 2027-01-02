@@ -1,5 +1,5 @@
 /* 화면에 보이는 순간 한 번 움직이는 효과: D-day와 작년 1위 강의에 형광펜 긋기, 모집 줄의 신청 마감 도장 찍기,
-   프로그램 1부와 2부 펼치기, 지도 버튼 두 번 깜빡이기
+   프로그램 1부와 2부 펼치기, 지도 버튼에 별 반짝이기
    움직임 줄이기를 켠 사용자에게는 움직임 없이 바로 보여줌 */
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const seen = new IntersectionObserver(list => list.forEach(e => {
