@@ -25,7 +25,7 @@ swap(r'href="#top" class="logo"', 'href="#materials" class="logo"')
 swap(r'<a href="#program">프로그램</a>', '<a href="#materials">강의자료</a><a href="#program">프로그램</a>')
 swap(r'<section class="hero band" id="top">', """<section class="band" id="materials">
   <p class="name">2027 새내기약사 세미나</p>
-  <h2>강의자료</h2>
+  <h2>강의자료<i aria-hidden="true"></i></h2>
   <p class="big">세미나 당일에 내려받을 수 있어요</p>
   <p id="mwhen"></p>
   <ul class="files" id="mlist"></ul>
