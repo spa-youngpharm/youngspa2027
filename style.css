@@ -300,6 +300,7 @@ main{overflow-x:clip}
 
 @media(min-width:1101px){.maps{grid-template-columns:repeat(3,auto);gap:10px}.maps .btn{padding-inline:15px}}
 .hl{padding:3px 10px 1px;margin-left:-6px;background:url(img/marker-y.svg?2) 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.big .hl{background-image:url(img/marker-o.svg)}
 .hl.wait-view{background-size:0 100%}.hl.wait-view.on{background-size:100% 100%;transition:background-size .38s .05s cubic-bezier(.6,0,.2,1)}
 .hlwho{margin-top:6px;font-weight:500}#past .best{position:relative;padding-left:60px}#past .star{position:absolute;left:14px;top:calc(50% - 19px);width:38px;height:38px}
 @media(max-width:560px){.hlwho{font-size:13px}#reviews .big{line-height:1.75}#past .best{padding-left:47px}#past .star{left:8px;top:calc(50% - 17px);width:34px;height:34px}}
