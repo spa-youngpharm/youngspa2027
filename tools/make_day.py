@@ -31,6 +31,8 @@ swap(r'<section class="hero band" id="top">', """<section class="band" id="mater
 </section>
 
 <section class="hero band" id="top">""")
+# 당일에는 신청할 일이 없으므로 제목 아래 신청 버튼을 뺌
+swap(r'\n *<div class="row"><a class="btn" data-link="applyUrl">[^<]*</a></div>', "")
 swap(r"<noscript>", """<dialog id="lock" aria-labelledby="lockname"><h3 id="lockname"></h3>
   <form id="lockform"><label for="pw">세미나 현장에서 안내받은 암호를 입력해 주세요.</label><input id="pw" type="password" autocomplete="off" required><p id="lockmsg" role="status"></p>
   <div class="row"><button class="btn" id="lockgo">내려받기</button><button class="btn white" type="button" id="lockclose">닫기</button></div></form></dialog>
