@@ -265,23 +265,21 @@
   $("pname").textContent = C.place;
   $("paddr").textContent = C.address;
   const q = encodeURIComponent(C.address);
-  $("naver").href = C.naverUrl || `https://map.naver.com/p/search/${q}`;
-  // 아이폰과 안드로이드에서 웹 주소로 열면 네이버 지도 앱이 장소 없이 열리기만 해서, 앱 전용 주소로 위치까지 넘김.
-  // 인스타그램, 카카오톡 같은 앱 안에서는 앱 전용 주소가 막힐 수 있어 웹 주소를 그대로 씀
-  const ua = navigator.userAgent, phone = /iPhone|iPad|iPod/.test(ua) ? "ios" : /Android/.test(ua) ? "android" : "";
-  if (C.geo && phone && !/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|; wv\)/i.test(ua)) $("naver").onclick = e => {
-    e.preventDefault();
-    const web = $("naver").href;
-    const spot = `place?lat=${C.geo[0]}&lng=${C.geo[1]}&name=${encodeURIComponent(C.place)}&appname=${encodeURIComponent(location.origin)}`;
-    if (phone === "android") { location.href = `intent://${spot}#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url=${encodeURIComponent(web)};end`; return; }
-    // 앱이 없어 그대로 남아 있으면 웹 지도로 이동
-    let left = false;
-    const gone = () => { left = true; };
-    ["pagehide", "blur"].forEach(n => addEventListener(n, gone, { once: true }));
-    document.addEventListener("visibilitychange", gone, { once: true });
-    setTimeout(() => { if (!left && !document.hidden) location.href = web; }, 4000);
-    location.href = `nmap://${spot}`;
-  };
+  $("naver").href = C.naver ? `https://map.naver.com/p/entry/place/${C.naver.id}` : `https://map.naver.com/p/search/${q}`;
+  // 휴대폰: 네이버 지도 앱이 장소 없이 열리기만 하는 주소가 있어, 장소 번호와 위치를 함께 넘기는 앱 연결 주소를 씀.
+  // 아이폰은 app.map.naver.com/launchApp 주소가 "열기"를 묻지 않고 앱을 엶 (앱이 없으면 네이버 안내 페이지)
+  // 인스타그램, 카카오톡 같은 앱 안에서는 지도 앱이 열리지 않으므로 휴대폰용 웹 장소 페이지를 씀
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), N = C.naver;
+  if (N && (ios || /Android/.test(ua))) {
+    const web = `https://m.place.naver.com/place/${N.id}/location`, a = $("naver");
+    const spot = `place?lat=${N.lat}&lng=${N.lng}&name=${encodeURIComponent(N.name)}&appname=${encodeURIComponent(location.origin)}`;
+    if (/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|; wv\)/i.test(ua)) a.href = web;
+    else {
+      a.href = ios ? `https://app.map.naver.com/launchApp/${spot}&pinId=${N.id}&id=${N.id}`
+        : `intent://${spot}#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url=${encodeURIComponent(web)};end`;
+      a.removeAttribute("target"); // 새 창으로 열면 앱이 열린 뒤 빈 창이 남음
+    }
+  }
   $("kakao").href = C.kakaoUrl || `https://map.kakao.com/?q=${q}`;
   $("google").href = C.googleUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
 }
