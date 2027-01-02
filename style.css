@@ -266,3 +266,4 @@ main{overflow-x:clip}
 .wait-view.stamp{opacity:0}.wait-view.on.stamp{opacity:1;animation:stamp .5s .3s backwards}
 @media(prefers-reduced-motion:reduce){#top h1:has(.big){animation:none}}
 #materials{background:#d9efff;border-bottom:var(--line)}#mlist li:not(.all){background:#fff}
+#facts .full .end{display:inline-block;white-space:nowrap}

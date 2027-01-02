@@ -5,6 +5,6 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     if (!e.isIntersecting) return;
     e.target.classList.add("on");
     seen.unobserve(e.target);
-  }), { threshold: 1, rootMargin: "0px 0px -30% 0px" });
+  }), { threshold: 0.4, rootMargin: "0px 0px -30% 0px" });
   document.querySelectorAll("#dday, .left, .full .stamp").forEach(n => { n.classList.add("wait-view"); seen.observe(n); });
 }

@@ -72,20 +72,28 @@
   }
   row($("facts"), "장소", C.place);
   const full = C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime());
-  row($("facts"), "모집", full ? "신청 마감" : C.waitlist ? "선착순 마감, 예비자 접수 중" : C.capacity && `선착순 ${C.capacity}명`);
+  row($("facts"), "모집", full ? "신청 마감" : C.waitlist ? "선착순 마감, 예비자 접수 중" : C.capacity && `${C.applyFrom ? `${C.applyFrom}~ ` : ""}선착순 ${C.capacity}명`);
   if (full) {
     // 마감되면 "선착순 150명"에 취소선을 긋고 옆에 신청 마감 도장을 찍음
     const dd = $("facts").lastChild, stamp = document.createElement("span");
     stamp.className = "stamp";
     stamp.textContent = "신청 마감";
     dd.textContent = "";
+    if (C.applyFrom) {
+      const from = document.createElement("b");
+      from.textContent = `${C.applyFrom}~`;
+      dd.append(from, " ");
+    }
+    const end = document.createElement("span");
+    end.className = "end";
+    dd.append(end);
     dd.className = "full";
     if (C.capacity) {
       const s = document.createElement("s");
       s.textContent = `선착순 ${C.capacity}명`;
-      dd.append(s, " ");
+      end.append(s, " ");
     }
-    dd.append(stamp);
+    end.append(stamp);
   }
   row($("facts"), "비용", C.fee && `참가비 ${C.fee}`);
   if (C.fee) $("facts").lastChild.className = "free";
