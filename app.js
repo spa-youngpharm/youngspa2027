@@ -36,7 +36,8 @@
     if (!url || (a.dataset.link === "applyUrl" && over)) { a.hidden = true; return; }
     a.href = url;
     if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
-    if (a.dataset.link === "applyUrl" && (C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime()))) a.textContent = "신청 마감";
+    // 마감 뒤에도 버튼은 신청 페이지로 연결하고, 마감 안내는 신청 페이지에서 보여줌
+    if (a.dataset.link === "applyUrl" && (C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime()))) a.textContent = a.classList.contains("small") ? "참가 신청" : "신청하러 가기";
     else if (a.dataset.link === "applyUrl" && C.waitlist) { a.textContent = a.classList.contains("small") ? "예비자 신청" : "예비자 신청하기"; $("wait").hidden = false; }
   });
 
