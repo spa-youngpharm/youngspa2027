@@ -323,3 +323,5 @@ main{overflow-x:clip}
 .hlwho{margin-top:0;font-size:13.5px;line-height:1.6}#reviews .big{margin-bottom:0}
 @media(max-width:560px){.hlwho{font-size:clamp(9.2px,calc((100vw - 54px)/30),12px);margin-top:2px}}
 .applypage .stamp{background:none;box-shadow:none;outline:1px solid #e0241a;outline-offset:-5px;border-color:#e0241a;color:#e0241a}
+#reviews .quotes{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){#reviews .quotes{gap:16px 9px;padding-inline:2px}#reviews .quotes li{min-height:124px;padding:17px 7px 10px;font-size:13px;word-break:keep-all}#reviews .quotes li::before{width:42px;height:16px}}
