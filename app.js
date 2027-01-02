@@ -52,15 +52,10 @@
     $("facts").append(el("dt", "", name), dd);
   };
   fact("일시", dateText, `${C.start} ~ ${C.end} (접수 ${C.doors}부터)`);
+  if (C.date) $("facts").lastChild.querySelector("b").after(" ", el("small", "left", $("dday").textContent));
   fact("장소", C.place);
   fact("대상", C.target);
   fact("모집", C.waitlist ? "선착순 마감, 예비자 접수" : C.capacity && `선착순 ${C.capacity}명`);
-  if (C.applyUntil) {
-    const [y, m, d] = C.applyUntil.split("-").map(Number), end = Date.UTC(y, m - 1, d);
-    const left = Math.round((end - Math.floor((Date.now() + 9 * 3600000) / DAY) * DAY) / DAY);
-    fact("마감", `${m}. ${d}. (${"일월화수목금토"[new Date(end).getUTCDay()]})`);
-    $("facts").lastChild.append(" ", el("small", "left", C.applyClosed || left < 0 ? "마감" : left ? `D-${left}` : "D-DAY"));
-  }
   fact("비용", C.fee && `참가비 ${C.fee}`);
   if (C.fee) $("facts").lastChild.className = "free";
   fact("제공", C.gift);

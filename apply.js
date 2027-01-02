@@ -62,17 +62,16 @@
     dl.append(dt, dd);
   };
   row($("facts"), "일시", C.date ? `${day(C.date)} ${C.start} ~ ${C.end}` : "날짜 추후 안내");
-  row($("facts"), "장소", C.place);
-  row($("facts"), "모집", C.waitlist ? "선착순 마감, 예비자 접수" : C.capacity && `선착순 ${C.capacity}명`);
-  if (C.applyUntil) {
-    row($("facts"), "마감", day(C.applyUntil).replace(/^\d+\. /, ""));
-    // 마감까지 남은 날짜 (한국 시간 기준)
-    const left = Math.round((Date.parse(C.applyUntil) - Math.floor((Date.now() + 9 * 3600000) / 86400000) * 86400000) / 86400000);
+  if (C.date) {
+    // 행사까지 남은 날짜 (한국 시간 기준)
+    const left = Math.round((Date.parse(C.date) - Math.floor((Date.now() + 9 * 3600000) / 86400000) * 86400000) / 86400000);
     const d = document.createElement("small");
     d.className = "left";
-    d.textContent = C.applyClosed || left < 0 ? "마감" : left ? `D-${left}` : "D-DAY";
+    d.textContent = left < 0 ? "종료" : left ? `D-${left}` : "D-DAY";
     $("facts").lastChild.append(" ", d);
   }
+  row($("facts"), "장소", C.place);
+  row($("facts"), "모집", C.waitlist ? "선착순 마감, 예비자 접수" : C.capacity && `선착순 ${C.capacity}명`);
   row($("facts"), "비용", C.fee && `참가비 ${C.fee}`);
   if (C.fee) $("facts").lastChild.className = "free";
 
