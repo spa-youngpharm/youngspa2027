@@ -235,7 +235,6 @@
     C.past.items.forEach(([title, who, best]) => {
       const li = el("li", best ? "best" : "");
       li.append(el("b", "", title));
-      if (best) li.append(" ", el("strong", "crown", best));
       li.append(el("span", "", who));
       $("past").querySelector("ul").append(li);
     });
