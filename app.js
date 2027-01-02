@@ -234,7 +234,12 @@
     $("past").open = true;
     C.past.items.forEach(([title, who, best]) => {
       const li = el("li", best ? "best" : "");
-      if (best) li.append(el("strong", "crown", best), " ");
+      if (best) {
+        // 색연필로 그린 별. 화면낭독기에서는 "1위"로 읽음
+        const star = el("img", "star");
+        star.src = "img/star.svg"; star.alt = best;
+        li.append(star);
+      }
       li.append(el("b", "", title));
       li.append(el("span", "", who));
       $("past").querySelector("ul").append(li);

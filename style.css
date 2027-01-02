@@ -277,13 +277,12 @@ main{overflow-x:clip}
 #past li.shut{display:none}#past li b{font-weight:500}
 #past ul:not(:has(li:not(.shut))){display:none}#past ul{margin-top:2px;background:#fff;border:var(--line);border-radius:18px;overflow:hidden}#past li{padding:12px 20px;border-top:1px solid #14213d2e}#past li:first-child{border-top:0}
 #past .best{background:#eaf5ff}#past .best b{font-weight:700}
-.crown{display:inline-block;margin-right:4px;padding:1px 10px;border-radius:99px;background:#c9302a;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap}
 .again{display:inline-block;margin-left:5px;padding:2px 10px;border-radius:99px;background:#c9302a;color:#fff;font-size:13px;line-height:1.5;vertical-align:3px;white-space:nowrap}
 #reviews{position:relative;overflow:hidden}.againword{display:inline-block;margin-bottom:10px;padding:2px 16px;background:url(img/marker.svg) 0/100% 100% no-repeat;font:30px/1.3 Jua,sans-serif;transform:rotate(-3deg)}
 .score{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.score li{padding:14px 10px;text-align:center;font-weight:700;background:#fff9c9;border:var(--line);border-radius:16px}.score b{display:block;font:400 34px/1.2 Jua,sans-serif;color:#c9302a}.score small{display:block}
 #reviews .quotes{grid-template-columns:repeat(4,1fr);gap:14px;margin-top:0}#reviews .quotes li{padding:14px 16px;font-size:15px;background:#eaf5ff}
 @media(max-width:860px){.again{font-size:11px;padding:1px 8px;vertical-align:2px}#reviews .quotes{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.againword{font-size:23px}.score{gap:7px}.score li{padding:10px 4px;font-size:12px;border-radius:12px}.score b{font-size:24px}#reviews .quotes{gap:8px}#reviews .quotes li{padding:10px 12px;font-size:12.5px;border-radius:14px 14px 14px 0}#past li{padding:9px 13px}.crown{margin-left:0;padding:0 8px;font-size:11px}#reviews .big{font-size:16px}}
+@media(max-width:560px){.againword{font-size:23px}.score{gap:7px}.score li{padding:10px 4px;font-size:12px;border-radius:12px}.score b{font-size:24px}#reviews .quotes{gap:8px}#reviews .quotes li{padding:10px 12px;font-size:12.5px;border-radius:14px 14px 14px 0}#past li{padding:9px 13px}#reviews .big{font-size:16px}}
 /* 한마디: 벽에 붙인 포스트잇 */
 #reviews .quotes{gap:26px 22px;padding:12px 6px 10px}
 #reviews .quotes li{position:relative;display:flex;align-items:center;justify-content:center;min-height:145px;padding:30px 20px 22px;border:0;border-radius:2px 2px 26px 2px/2px 2px 10px 2px;background:linear-gradient(175deg,#0000000f,#0000 22%),var(--p);box-shadow:0 1px 2px #14213d33,4px 12px 14px -6px #14213d59;color:#22304f;font:400 17.5px/1.4 "Hi Melody",Jua,cursive;text-wrap:balance;text-align:center;transform:rotate(var(--r))}
@@ -298,3 +297,8 @@ main{overflow-x:clip}
 #past{margin-top:22px;border-top:0}#past summary{padding:8px 0 10px}#past .best{background:#fff9c9}
 
 @media(min-width:1101px){.maps{grid-template-columns:repeat(3,auto);gap:10px}.maps .btn{padding-inline:15px}}
+.hl{padding:3px 10px 1px;margin-left:-6px;background:url(img/marker-y.svg) 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.wait-view{background-size:0 100%}.hl.wait-view.on{background-size:100% 100%;transition:background-size .8s .25s cubic-bezier(.6,0,.2,1)}
+.hlwho{margin-top:6px;font-weight:500}#past .best{position:relative;padding-left:60px}#past .star{position:absolute;left:14px;top:calc(50% - 19px);width:38px;height:38px}
+@media(max-width:560px){.hlwho{font-size:13px}#reviews .big{line-height:1.75}#past .best{padding-left:47px}#past .star{left:8px;top:calc(50% - 17px);width:34px;height:34px}}
+@media(max-width:350px){#reviews .big{font-size:14.5px}}
