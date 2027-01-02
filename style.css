@@ -322,3 +322,4 @@ main{overflow-x:clip}
 .daypage #materials{padding-top:22px}.daypage #materials .name{margin-top:0}@media(max-width:860px){.daypage #materials{padding-top:16px}}
 .hlwho{margin-top:0;font-size:13.5px;line-height:1.6}#reviews .big{margin-bottom:0}
 @media(max-width:560px){.hlwho{font-size:clamp(9.2px,calc((100vw - 54px)/30),12px);margin-top:2px}}
+.applypage .stamp{background:none;box-shadow:none;outline:1px solid #e0241a;outline-offset:-5px;border-color:#e0241a;color:#e0241a}
