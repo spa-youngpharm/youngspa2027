@@ -55,7 +55,7 @@
   if (C.date) $("facts").lastChild.querySelector("b").after(" ", el("small", "left", $("dday").textContent));
   fact("장소", C.place);
   fact("대상", C.target);
-  fact("모집", C.waitlist ? "선착순 마감, 예비자 접수 중" : C.capacity && `선착순 ${C.capacity}명`);
+  fact("모집", C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime()) ? "신청 마감" : C.waitlist ? "선착순 마감, 예비자 접수 중" : C.capacity && `선착순 ${C.capacity}명`);
   fact("비용", C.fee && `참가비 ${C.fee}`);
   if (C.fee) $("facts").lastChild.className = "free";
   fact("제공", C.gift);
