@@ -9,19 +9,20 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   }), { threshold: 0.4, rootMargin: "0px 0px -30% 0px" });
   document.querySelectorAll("#dday, .left, .full .stamp, .maps .btn").forEach(n => { n.classList.add("wait-view"); seen.observe(n); });
 
-  // 제목 옆 큰 도장: 인스타그램처럼 앱 안에서 열면 화면이 뜨기 전에 움직임이 끝나 버리므로,
-  // 글꼴까지 다 불러와 화면이 실제로 보인 뒤에 찍음 (불러오기가 늦어도 3초 뒤에는 찍음)
+  // 제목 옆 큰 도장: 도장 글꼴만 준비되면(늦어도 1초) 그림을 기다리지 않고 바로 찍음.
+  // 인스타그램이나 카카오톡 안에서 열면 화면이 뜨기 전에 움직임이 끝나 버리므로 그때만 조금 더 기다림
   const big = document.querySelector(".stamp.big");
   if (big) {
     big.classList.add("wait-view");
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    const loaded = new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r, { once: true }));
+    const font = document.fonts?.load('40px Jua', "신청 마감").catch(() => {});
+    const pause = /Instagram|FBAN|FBAV|KAKAOTALK/i.test(navigator.userAgent) ? 350 : 60;
     const shown = () => new Promise(r => {
       if (!document.hidden) return r();
       document.addEventListener("visibilitychange", function f() { if (!document.hidden) { document.removeEventListener("visibilitychange", f); r(); } });
     });
-    Promise.race([Promise.all([loaded, document.fonts?.ready]), wait(3000)]).then(shown)
-      .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => wait(400))
+    Promise.race([font, wait(1000)]).then(shown)
+      .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => wait(pause))
       .then(() => big.classList.add("on"));
   }
 

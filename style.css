@@ -263,8 +263,8 @@ th,td{font-size:17px}br.mo{display:none}
 main{overflow-x:clip}
 @keyframes stamp{0%{opacity:0;transform:rotate(-20deg) scale(3.4);animation-timing-function:cubic-bezier(.7,0,1,.6)}45%{opacity:1;transform:rotate(-8deg) scale(.9)}68%{transform:rotate(-8deg) scale(1.06)}100%{transform:rotate(-8deg) scale(1)}}
 @keyframes bang{0%,100%{transform:none}20%{transform:translate(-3px,5px)}45%{transform:translate(3px,-3px)}70%{transform:translate(-2px,2px)}}
-#top h1:has(.big.on){animation:bang .3s .29s}
-.wait-view.stamp{opacity:0}.wait-view.on.stamp{opacity:1;animation:stamp .42s .1s backwards}
+#top h1:has(.big.on){animation:bang .3s .17s}
+.wait-view.stamp{opacity:0}.wait-view.on.stamp{opacity:1;animation:stamp .38s backwards}
 @media(prefers-reduced-motion:reduce){#top h1:has(.big){animation:none}}
 #place{background:#d9efff}#materials{background:#d9efff;border-bottom:var(--line)}#mlist li:not(.all){background:#fff}
 #facts .full .end{display:inline-block;white-space:nowrap}
