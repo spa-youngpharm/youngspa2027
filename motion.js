@@ -23,11 +23,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
       document.addEventListener("visibilitychange", function f() { if (!document.hidden) { document.removeEventListener("visibilitychange", f); r(); } });
     });
     Promise.race([font, wait(1000)]).then(shown)
-      // 당일용 페이지에서는 도장이 강의자료 아래에 있으므로, 조금 내렸고 화면에 들어왔을 때 찍음
-      .then(() => new Promise(r => {
-        if (!document.body.classList.contains("daypage") || scrollY > 40) return r();
-        addEventListener("scroll", function f() { if (scrollY > 40) { removeEventListener("scroll", f); r(); } }, { passive: true });
-      }))
+      // 당일용 페이지에서는 도장이 강의자료 아래에 있으므로, 작은 화면에서 안 보이면 보일 때 찍음
       .then(() => new Promise(r => new IntersectionObserver((l, o) => { if (l.some(e => e.isIntersecting)) { o.disconnect(); r(); } }, { rootMargin: "0px 0px -15% 0px" }).observe(big)))
       .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => wait(pause))
       .then(() => big.classList.add("on"));
