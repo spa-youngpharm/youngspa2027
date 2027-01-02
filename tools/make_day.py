@@ -12,13 +12,13 @@ def swap(pattern, new, flags=re.S):
     assert n == 1, (pattern, n)
 
 
-TITLE = "강의자료 | 2027 새내기약사 세미나"
-TEXT = "세미나 당일에 강의자료를 내려받고 프로그램을 확인하는 페이지입니다."
+TITLE = "2027 새내기약사 세미나 당일 안내"
+TEXT = "강의자료, 프로그램, 오시는 길을 한곳에서 확인하세요."
 swap(r"<title>.*?</title>", f"<title>{TITLE}</title>\n<meta name=\"robots\" content=\"noindex\">")
 swap(r'<meta name="description"[^>]*>', f'<meta name="description" content="{TEXT}">')
 swap(r'<meta property="og:title"[^>]*>', f'<meta property="og:title" content="{TITLE}">')
 swap(r'<meta property="og:description"[^>]*>', f'<meta property="og:description" content="{TEXT}">')
-swap(r"img/og-2\.png", "img/og-day.png")
+swap(r"img/og-2\.png", "img/og-day-2.png")
 swap(r"<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- 직접 고치지 마세요. index.html을 고치고 tools/make_day.py로 다시 만듭니다 -->")
 swap(r"<body>", '<body class="daypage">')
 swap(r'href="#top" class="logo"', 'href="#materials" class="logo"')
