@@ -1,5 +1,5 @@
 /* 화면에 보이는 순간 한 번 움직이는 효과: D-day에 형광펜 긋기, 모집 줄의 신청 마감 도장 찍기,
-   프로그램 1부와 2부 펼치기
+   프로그램 1부와 2부 펼치기, 지도 버튼 두 번 깜빡이기
    움직임 줄이기를 켠 사용자에게는 움직임 없이 바로 보여줌 */
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const seen = new IntersectionObserver(list => list.forEach(e => {
@@ -7,7 +7,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     e.target.classList.add("on");
     seen.unobserve(e.target);
   }), { threshold: 0.4, rootMargin: "0px 0px -30% 0px" });
-  document.querySelectorAll("#dday, .left, .full .stamp").forEach(n => { n.classList.add("wait-view"); seen.observe(n); });
+  document.querySelectorAll("#dday, .left, .full .stamp, .maps .btn").forEach(n => { n.classList.add("wait-view"); seen.observe(n); });
 
   // 프로그램: 1부와 2부를 접어 두었다가 제목 줄이 보이면 펼침. 1부가 다 펼쳐진 뒤에 2부를 살핌
   const folds = [...document.querySelectorAll("#list .part")].map(part => {
