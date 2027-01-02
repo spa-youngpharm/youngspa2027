@@ -9,6 +9,7 @@ window.CONTENT = {
 
   place: "대한약사회관 4층 강당",
   address: "서울 서초구 효령로 194",
+  naverUrl: "https://naver.me/Fx2nZon6", // 네이버 지도 버튼 주소. 비우면 위 주소로 검색
   target: "2027년 약사 국가시험 응시자 등 새내기 약사",
   gift: "도시락, 웰컴 키트",
   fee: "무료", // 참가비. 두 페이지의 마감 아래에 표시

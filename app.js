@@ -260,7 +260,7 @@
   $("pname").textContent = C.place;
   $("paddr").textContent = C.address;
   const q = encodeURIComponent(C.address);
-  $("naver").href = `https://map.naver.com/p/search/${q}`;
+  $("naver").href = C.naverUrl || `https://map.naver.com/p/search/${q}`;
   $("kakao").href = `https://map.kakao.com/?q=${q}`;
   $("google").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
 }
