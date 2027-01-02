@@ -56,7 +56,26 @@
   if (C.date) $("facts").lastChild.querySelector("b").after(" ", el("small", "left", $("dday").textContent));
   fact("장소", C.place);
   fact("대상", C.target);
-  fact("모집", C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime()) ? `${C.capacity ? `선착순 ${C.capacity}명 ` : ""}신청 마감` : C.waitlist ? "선착순 마감, 예비자 접수 중" : C.capacity && `선착순 ${C.capacity}명`);
+  const full = C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime());
+  fact("모집", full ? "신청 마감" : C.waitlist ? "선착순 마감, 예비자 접수 중" : C.capacity && `선착순 ${C.capacity}명`);
+  if (full) {
+    // 마감되면 "선착순 150명"에 취소선을 긋고 옆에 신청 마감 도장을 찍음
+    const dd = $("facts").lastChild, stamp = document.createElement("span");
+    stamp.className = "stamp";
+    stamp.textContent = "신청 마감";
+    dd.textContent = "";
+    dd.className = "full";
+    if (C.capacity) {
+      const s = document.createElement("s");
+      s.textContent = `선착순 ${C.capacity}명`;
+      dd.append(s, " ");
+    }
+    dd.append(stamp);
+    // 첫 화면 제목 옆의 큰 도장 (같은 내용이 모집 줄에 있어 화면낭독기에서는 생략)
+    const big = el("i", "stamp big", "신청 마감");
+    big.setAttribute("aria-hidden", "true");
+    document.querySelector("#top h1 span").append(big);
+  }
   fact("비용", C.fee && `참가비 ${C.fee}`);
   if (C.fee) $("facts").lastChild.className = "free";
   fact("제공", C.gift);
