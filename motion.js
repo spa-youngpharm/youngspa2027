@@ -16,7 +16,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     big.classList.add("wait-view");
     window.stampReady = true;
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    const font = document.fonts?.load('40px Jua', "신청 마감").catch(() => {});
+    const font = document.fonts?.load('40px JuaTitle', "신청 마감").catch(() => {});
     const pause = /Instagram|FBAN|FBAV|KAKAOTALK/i.test(navigator.userAgent) ? 350 : 60;
     const shown = () => new Promise(r => {
       if (!document.hidden) return r();

@@ -81,16 +81,12 @@
       end.append(s, " ");
     }
     end.append(stamp);
-    // 첫 화면 제목의 2027 옆에 찍는 큰 도장 (같은 내용이 모집 줄에 있어 화면낭독기에서는 생략)
-    const big = el("i", "stamp big", "신청 마감");
+    // 첫 화면 제목의 2027 옆 큰 도장. 2027이 밀리지 않게 index.html에 처음부터 안 보이게 자리를 잡아 둠
     // 움직임은 motion.js에서 시작. 혹시 motion.js가 막혀도 5초 뒤에는 도장이 보임
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      big.classList.add("wait-view");
-      setTimeout(() => { if (!window.stampReady) big.classList.add("on"); }, 5000);
-    }
-    big.setAttribute("aria-hidden", "true");
-    document.querySelector("#top h1 span").append(big);
-  }
+    const big = document.querySelector("#top .stamp.big");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) big.classList.remove("wait-view");
+    else setTimeout(() => { if (!window.stampReady) big.classList.add("on"); }, 5000);
+  } else document.querySelector("#top .stamp.big").remove();
   fact("비용", C.fee && `참가비 ${C.fee}`);
   if (C.fee) $("facts").lastChild.className = "free";
   fact("제공", C.gift);
