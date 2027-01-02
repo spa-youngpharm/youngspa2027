@@ -240,7 +240,6 @@
   // 지난 세미나
   if (C.past && C.past.items.length) {
     $("past").querySelector("summary").textContent = C.past.title;
-    $("past").open = true;
     C.past.items.forEach(([title, who, best]) => {
       const li = el("li", best ? "best" : "");
       if (best) {

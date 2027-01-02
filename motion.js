@@ -61,11 +61,6 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     rows.forEach(n => n.classList.add("shut"));
     return { part, rows };
   });
-  const past = document.querySelector("#past"), old = [...document.querySelectorAll("#past li")];
-  if (past && old.length) {
-    old.forEach(n => n.classList.add("shut"));
-    folds.push({ part: past.querySelector("summary"), rows: old });
-  }
   const unfold = async (f, quick) => {
     const shut = f.rows.filter(n => n.classList.contains("shut"));
     shut.forEach(n => n.classList.remove("shut"));
