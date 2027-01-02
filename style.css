@@ -304,3 +304,4 @@ main{overflow-x:clip}
 @media(max-width:350px){#reviews .big{font-size:14.5px}}
 .hlwho .hl{padding:2px 10px}.hlwho .hl.wait-view.on{transition-delay:.85s}@media(max-width:560px){.hlwho{line-height:1.9}}
 @media(max-width:560px){.hlwho{font-size:min(13px,calc((100vw - 54px)/27.4));letter-spacing:-.04em;white-space:nowrap}.hlwho .hl{padding-inline:6px}}
+@media(max-width:350px){.again{margin-left:0;padding:1px 6px;font-size:10px}}
