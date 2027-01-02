@@ -237,3 +237,4 @@ th,td{font-size:17px}br.mo{display:none}
 @media(max-width:860px){body:not(.applypage) :is(th,td){font-size:14px}body:not(.applypage) :is(th,td) small{font-size:12px}br.mo{display:inline}}
 @media(max-width:360px){body:not(.applypage) tbody :is(th,td){font-size:13px;padding-inline:4px}body:not(.applypage) tbody small{font-size:11px}}
 .locked .field,.locked .field :is(label,legend,h3,p,b){color:#7a8497}.locked .field input:not([type=checkbox]),.locked .picks span,.locked .chips span,.locked .pickbtn{color:#7a8497;background:#e9edf2;border-color:#b3bccb}.locked input::placeholder{color:#a3acbb}.locked .field *,.locked #send:disabled{cursor:not-allowed}.locked .chips input:hover+span{background:#e9edf2}
+.hrs,.wait a,.wait b{white-space:nowrap}
