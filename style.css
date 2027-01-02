@@ -233,3 +233,6 @@ mark{padding:1px 4px;color:#c9302a;font-weight:800;background:linear-gradient(tr
 #facts .free,#facts .free b{color:#b8211b;font-weight:700}
 .wait{max-width:520px;margin:14px 0 0;padding:10px 14px;border:2px solid #c9302a;border-radius:12px;background:#fff;color:var(--ink);font-size:14px;line-height:1.6;text-align:left;word-break:keep-all}.wait b{color:#b8211b}.sheet .wait{max-width:none}.wait[hidden]{display:none}
 @media(max-width:340px){.nav .btn.small{padding-inline:10px}}
+th,td{font-size:17px}br.mo{display:none}
+@media(max-width:860px){body:not(.applypage) :is(th,td){font-size:14px}body:not(.applypage) :is(th,td) small{font-size:12px}br.mo{display:inline}}
+@media(max-width:360px){body:not(.applypage) tbody :is(th,td){font-size:13px;padding-inline:4px}body:not(.applypage) tbody small{font-size:11px}}
