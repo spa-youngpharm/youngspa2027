@@ -85,8 +85,8 @@
   $("send").textContent = SEND;
   if (C.waitlist) {
     $("wait").hidden = false;
-    $("done").querySelector("h2").textContent = "예비자로 신청서를 보냈어요!";
-    $("donetext").textContent = "신청해 주셔서 감사합니다. 선착순 모집이 마감되어 예비자 명단에 접수될 예정이에요. 취소자가 생기면 입력해 주신 연락처로 순번대로 연락드릴게요.";
+    $("done").querySelector("h2").textContent = "예비자로 신청서를 보냈습니다!";
+    $("donetext").textContent = "신청해 주셔서 감사합니다. 선착순 모집이 마감되어 예비자 명단에 접수될 예정입니다. 취소자가 생기면 입력해 주신 연락처로 순번대로 연락드리겠습니다.";
   }
 
   const pick = n => document.querySelector(`[name="${n}"]:checked`)?.value || "";
