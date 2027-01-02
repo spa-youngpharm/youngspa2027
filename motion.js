@@ -14,6 +14,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   const big = document.querySelector(".stamp.big");
   if (big) {
     big.classList.add("wait-view");
+    window.stampReady = true;
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const font = document.fonts?.load('40px Jua', "신청 마감").catch(() => {});
     const pause = /Instagram|FBAN|FBAV|KAKAOTALK/i.test(navigator.userAgent) ? 350 : 60;
@@ -22,6 +23,8 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
       document.addEventListener("visibilitychange", function f() { if (!document.hidden) { document.removeEventListener("visibilitychange", f); r(); } });
     });
     Promise.race([font, wait(1000)]).then(shown)
+      // 당일용 페이지에서는 도장이 강의자료 아래에 있으므로 화면에 들어왔을 때 찍음
+      .then(() => new Promise(r => new IntersectionObserver((l, o) => { if (l.some(e => e.isIntersecting)) { o.disconnect(); r(); } }, { rootMargin: "0px 0px -15% 0px" }).observe(big)))
       .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => wait(pause))
       .then(() => big.classList.add("on"));
   }

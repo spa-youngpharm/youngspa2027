@@ -19,7 +19,8 @@
     const today = Math.floor((Date.now() + 9 * 3600000) / DAY) * DAY;
     const left = Math.round((event - today) / DAY);
     dday = over ? "종료" : left ? `D-${left}` : "D-DAY";
-    if ($("dday")) { $("dday").textContent = dday; $("dday").hidden = false; }
+    $("dday").textContent = dday;
+    $("dday").hidden = false;
   }
 
   // 링크: 비어 있으면 숨기고, 행사가 끝나면 신청 버튼도 숨김
@@ -44,8 +45,8 @@
   $("soonclose").onclick = () => $("soon").close();
   $("soon").addEventListener("click", e => { if (e.target === $("soon")) $("soon").close(); });
 
-  // 약봉투 (당일용 페이지 day.html에는 없음)
-  if ($("facts")) {
+  // 약봉투
+  {
   const fact = (name, main, extra) => {
     if (!main) return;
     const dd = el("dd");
@@ -85,7 +86,7 @@
     // 움직임은 motion.js에서 시작. 혹시 motion.js가 막혀도 5초 뒤에는 도장이 보임
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       big.classList.add("wait-view");
-      setTimeout(() => big.classList.add("on"), 5000);
+      setTimeout(() => { if (!window.stampReady) big.classList.add("on"); }, 5000);
     }
     big.setAttribute("aria-hidden", "true");
     document.querySelector("#top h1 span").append(big);
