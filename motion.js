@@ -9,6 +9,22 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   }), { threshold: 0.4, rootMargin: "0px 0px -30% 0px" });
   document.querySelectorAll("#dday, .left, .full .stamp, .maps .btn").forEach(n => { n.classList.add("wait-view"); seen.observe(n); });
 
+  // 제목 옆 큰 도장: 인스타그램처럼 앱 안에서 열면 화면이 뜨기 전에 움직임이 끝나 버리므로,
+  // 글꼴까지 다 불러와 화면이 실제로 보인 뒤에 찍음 (불러오기가 늦어도 3초 뒤에는 찍음)
+  const big = document.querySelector(".stamp.big");
+  if (big) {
+    big.classList.add("wait-view");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const loaded = new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r, { once: true }));
+    const shown = () => new Promise(r => {
+      if (!document.hidden) return r();
+      document.addEventListener("visibilitychange", function f() { if (!document.hidden) { document.removeEventListener("visibilitychange", f); r(); } });
+    });
+    Promise.race([Promise.all([loaded, document.fonts?.ready]), wait(3000)]).then(shown)
+      .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => wait(700))
+      .then(() => big.classList.add("on"));
+  }
+
   // 프로그램: 1부와 2부를 접어 두었다가 제목 줄이 보이면 펼침. 1부가 다 펼쳐진 뒤에 2부를 살핌
   const folds = [...document.querySelectorAll("#list .part")].map(part => {
     const rows = [];
