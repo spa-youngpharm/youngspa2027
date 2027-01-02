@@ -21,7 +21,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
       document.addEventListener("visibilitychange", function f() { if (!document.hidden) { document.removeEventListener("visibilitychange", f); r(); } });
     });
     Promise.race([Promise.all([loaded, document.fonts?.ready]), wait(3000)]).then(shown)
-      .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => wait(700))
+      .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => wait(400))
       .then(() => big.classList.add("on"));
   }
 
