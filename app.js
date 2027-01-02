@@ -37,6 +37,7 @@
     a.href = url;
     if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
     if (a.dataset.link === "applyUrl" && (C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime()))) a.textContent = "신청 마감";
+    else if (a.dataset.link === "applyUrl" && C.waitlist) { a.textContent = a.classList.contains("small") ? "예비자 신청" : "예비자 신청하기"; $("wait").hidden = false; }
   });
 
   $("soonclose").onclick = () => $("soon").close();
@@ -53,7 +54,7 @@
   fact("일시", dateText, `${C.start} ~ ${C.end} (접수 ${C.doors}부터)`);
   fact("장소", C.place);
   fact("대상", C.target);
-  fact("모집", C.capacity && `선착순 ${C.capacity}명`);
+  fact("모집", C.waitlist ? "선착순 마감, 예비자 접수" : C.capacity && `선착순 ${C.capacity}명`);
   if (C.applyUntil) {
     const [y, m, d] = C.applyUntil.split("-").map(Number), end = Date.UTC(y, m - 1, d);
     const left = Math.round((end - Math.floor((Date.now() + 9 * 3600000) / DAY) * DAY) / DAY);

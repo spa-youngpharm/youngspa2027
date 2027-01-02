@@ -231,3 +231,5 @@ mark{padding:1px 4px;color:#c9302a;font-weight:800;background:linear-gradient(tr
 .left{display:inline-block;margin-left:4px;padding:0 7px;border:1.5px solid #c9302a;border-radius:7px;color:#c9302a;background:#fff;font-size:12px;font-weight:700;line-height:1.5;vertical-align:1px;white-space:nowrap}
 #soon{width:min(380px,calc(100vw - 36px));text-align:center}#soon h3{font-size:21px;line-height:1.45}#soon p{text-wrap:balance;margin:10px 0 20px;font-size:14px}#soon a:not(.btn){font-weight:700;white-space:nowrap}
 #facts .free,#facts .free b{color:#b8211b;font-weight:700}
+.wait{max-width:520px;margin:14px 0 0;padding:10px 14px;border:2px solid #c9302a;border-radius:12px;background:#fff;color:var(--ink);font-size:14px;line-height:1.6;text-align:left;word-break:keep-all}.wait b{color:#b8211b}.sheet .wait{max-width:none}.wait[hidden]{display:none}
+@media(max-width:340px){.nav .btn.small{padding-inline:10px}}

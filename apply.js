@@ -63,7 +63,7 @@
   };
   row($("facts"), "일시", C.date ? `${day(C.date)} ${C.start} ~ ${C.end}` : "날짜 추후 안내");
   row($("facts"), "장소", C.place);
-  row($("facts"), "모집", C.capacity && `선착순 ${C.capacity}명`);
+  row($("facts"), "모집", C.waitlist ? "선착순 마감, 예비자 접수" : C.capacity && `선착순 ${C.capacity}명`);
   if (C.applyUntil) {
     row($("facts"), "마감", day(C.applyUntil).replace(/^\d+\. /, ""));
     // 마감까지 남은 날짜 (한국 시간 기준)
@@ -80,6 +80,15 @@
   const closed = () => C.applyClosed || (limit && Date.now() > new Date(limit).getTime());
   const showClosed = () => { $("form").hidden = true; $("closed").hidden = false; };
   if (closed()) showClosed();
+
+  // 예비자 접수: 안내를 보여주고, 안내를 본 사람의 신청에는 성함 앞에 [예비]를 붙여 구글폼에서 구분되게 함
+  const SEND = C.waitlist ? "예비자로 신청하기" : "신청하기";
+  $("send").textContent = SEND;
+  if (C.waitlist) {
+    $("wait").hidden = false;
+    $("done").querySelector("h2").textContent = "예비자로 신청서를 보냈어요!";
+    $("donetext").textContent = "신청해 주셔서 감사합니다. 선착순 모집이 마감되어 예비자 명단에 접수될 예정이에요. 취소자가 생기면 입력해 주신 연락처로 순번대로 연락드릴게요.";
+  }
 
   const pick = n => document.querySelector(`[name="${n}"]:checked`)?.value || "";
   const who = () => pick("who");
@@ -154,7 +163,7 @@
     const w = WHO[who()];
     const body = new URLSearchParams({
       [`entry.${ENTRY.agree}`]: "예",
-      [`entry.${ENTRY.name}`]: val("name"),
+      [`entry.${ENTRY.name}`]: (C.waitlist ? "[예비] " : "") + val("name"),
       [`entry.${ENTRY.phone}`]: phone(),
       [`entry.${ENTRY.email}`]: val("email"),
       [`entry.${ENTRY.who}`]: w.label,
@@ -181,7 +190,7 @@
       mark("send", "보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.");
       sending = false;
       $("send").disabled = false;
-      $("send").textContent = "신청하기";
+      $("send").textContent = SEND;
     }
   });
 }
