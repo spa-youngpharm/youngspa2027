@@ -261,6 +261,6 @@
   $("paddr").textContent = C.address;
   const q = encodeURIComponent(C.address);
   $("naver").href = C.naverUrl || `https://map.naver.com/p/search/${q}`;
-  $("kakao").href = `https://map.kakao.com/?q=${q}`;
+  $("kakao").href = C.kakaoUrl || `https://map.kakao.com/?q=${q}`;
   $("google").href = C.googleUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
 }

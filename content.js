@@ -10,6 +10,7 @@ window.CONTENT = {
   place: "대한약사회관 4층 강당",
   address: "서울 서초구 효령로 194",
   naverUrl: "https://naver.me/Fx2nZon6", // 네이버 지도 버튼 주소. 비우면 위 주소로 검색
+  kakaoUrl: "https://kko.to/dAhF8uwMov", // 카카오맵 버튼 주소. 비우면 위 주소로 검색
   googleUrl: "https://maps.app.goo.gl/5FHaHdTUNX1MhsDe6", // 구글 지도 버튼 주소. 비우면 위 주소로 검색
   target: "2027년 약사 국가시험 응시자 등 새내기 약사",
   gift: "도시락, 웰컴 키트",
