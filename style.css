@@ -291,3 +291,6 @@ main{overflow-x:clip}
 #reviews .quotes li:nth-child(4n+1){--p:#fff07a;--r:-2.5deg}#reviews .quotes li:nth-child(4n+2){--p:#ffc4dc;--r:1.8deg}#reviews .quotes li:nth-child(4n+3){--p:#bdf0c4;--r:-1.2deg}#reviews .quotes li:nth-child(4n){--p:#b9e2ff;--r:2.4deg}
 @media(max-width:560px){#reviews .quotes{gap:20px 14px}#reviews .quotes li{min-height:96px;padding:18px 10px 10px;font-size:13px;line-height:1.4}#reviews .quotes li::before{top:-9px;width:54px;height:19px}}
 .daypage #materials{padding-top:38px}.daypage #materials h2{font-size:clamp(34px,5vw,52px);line-height:1.2;margin:2px 0 8px}
+/* 휴대폰: 회원 혜택 2열 */
+@media(max-width:560px){.blister{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:20px;box-shadow:5px 5px 0 var(--ink)}.blister li:nth-child(n){grid-template-columns:minmax(0,1fr);gap:4px;padding:11px 11px 13px;border-width:0 0 2px}.blister li:nth-child(odd){border-right-width:2px}.blister li:nth-child(n+5){border-bottom-width:0}
+ .blister .cap{width:62px;height:30px;margin:5px 0 7px 4px;box-shadow:0 0 0 4px #dcebf8}.blister .cap svg{width:18px;height:18px;margin-left:7px}.blister h3{font-size:15.5px}body:not(.applypage) .blister p{font-size:12px;line-height:1.55}}
