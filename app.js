@@ -154,6 +154,9 @@
   const phase = !C.date || Date.now() < at(M.from) ? "before" : Date.now() > at(M.to) + 59999 ? "after" : "open";
   $("mwhen").textContent = C.date ? `${dateText} ${M.from}부터 ${M.to}까지` : "";
   let password = "", target = null;
+  if (C.date) $("opensname").firstChild.textContent = `강의자료는 ${C.date.split("-").slice(1).map(Number).join("/")}에`;
+  $("opensclose").onclick = () => $("opens").close();
+  $("opens").addEventListener("click", e => { if (e.target === $("opens")) $("opens").close(); });
   const card = (title, files, state, all) => {
     const li = el("li", all ? "all" : ""), info = el("div");
     info.append(el("h3", "", title));
@@ -169,6 +172,14 @@
         $("pw").value = password;
         $("lock").showModal();
       };
+      li.append(b);
+    } else if (phase === "before" && !state) {
+      const b = el("button", "state", "당일 공개");
+      b.type = "button";
+      b.setAttribute("aria-haspopup", "dialog");
+      b.setAttribute("aria-label", `${title}, 당일 공개. 공개 일정 보기`);
+      // 페이지를 열어 둔 사이 공개 시간이 됐으면 새로 고쳐 받기 버튼을 보여줌
+      b.onclick = () => C.date && Date.now() >= at(M.from) ? location.reload() : $("opens").showModal();
       li.append(b);
     } else li.append(el("span", "state", state || { before: "당일 공개", open: "준비 중", after: "다운로드 종료" }[phase]));
     $("mlist").append(li);

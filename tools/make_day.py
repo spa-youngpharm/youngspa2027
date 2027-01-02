@@ -37,6 +37,7 @@ swap(r'\n *<div class="row"><a class="btn" data-link="applyUrl">[^<]*</a></div>'
 swap(r"<noscript>", """<dialog id="lock" aria-labelledby="lockname"><h3 id="lockname"></h3>
   <form id="lockform"><label for="pw">세미나 현장에서 안내받은 암호를 입력해 주세요.</label><input id="pw" type="password" autocomplete="off" required><p id="lockmsg" role="status"></p>
   <div class="row"><button class="btn" id="lockgo">내려받기</button><button class="btn white" type="button" id="lockclose">닫기</button></div></form></dialog>
+<dialog id="opens" aria-labelledby="opensname"><h3 id="opensname">강의자료는 행사 당일에<br>공개될 예정입니다</h3><p>당일 오후 4시부터 이 페이지에서 내려받을 수 있어요.</p><button class="btn" type="button" id="opensclose">확인</button></dialog>
 <noscript>""")
 v = re.search(r"app\.js\?v=(\d+)", h).group(1)
 swap(r'<script src="app\.js', f'<script src="lock.js?v={v}"></script>\n<script src="app.js')
