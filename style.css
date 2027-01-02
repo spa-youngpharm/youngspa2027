@@ -268,7 +268,7 @@ main{overflow-x:clip}
 #top h1:has(.big.on){animation:bang .3s .17s}
 .wait-view.stamp{opacity:0}.wait-view.on.stamp{opacity:1;animation:stamp .38s backwards}
 @media(prefers-reduced-motion:reduce){#top h1:has(.big){animation:none}}
-#place{background:#d9efff}#materials{background:#d9efff;border-bottom:var(--line)}#mlist li:not(.all){background:#fff}
+#place{background:#d9efff}#materials{background:#ffe6ef;border-bottom:var(--line)}#mlist li:not(.all){background:#fff}
 #facts .full .end{display:inline-block;white-space:nowrap}
 .table li.shut{display:none}
 .maps.on .btn{animation:blink .6s .25s 2}@keyframes blink{0%,100%{opacity:1;background:#fff}40%,60%{opacity:.25;background:var(--yellow)}}
@@ -314,3 +314,4 @@ main{overflow-x:clip}
 .rv.in{opacity:1;translate:0 0}
 #place{padding-bottom:88px}#start{padding-top:96px}
 @media(max-width:860px){#place{padding-bottom:56px}#start{padding-top:64px}}
+.daypage #materials{padding-top:22px}.daypage #materials .name{margin-top:0}@media(max-width:860px){.daypage #materials{padding-top:16px}}
