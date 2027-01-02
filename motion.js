@@ -29,6 +29,33 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
       .then(() => big.classList.add("on"));
   }
 
+  // "이것만은 꼭 챙기세요"부터 아래: 스크롤하면 옆이나 아래에서 천천히 나타남. [대상, 방향, 여러 개일 때 간격(ms)]
+  const rise = [
+    ["#start h2, #start .mid, .perks h2, .joinhead > div, #sponsors h2", "from-l"],
+    [".steps li", "from-l", 130], ["#licopen", "from-u"], ["#licbox", "from-u"], ["#start table", "from-r"], [".edu", "from-l"], [".onestop", "from-r"],
+    [".guardtext > *", "from-l", 90], [".guardart", "from-r"],
+    [".blister", "from-u"],
+    [".joinhead img", "from-r"], [".rooms .chat:first-child", "from-l"], [".rooms .chat:last-child", "from-r"], ["#sponsors li", "from-u", 90]
+  ];
+  const show = n => {
+    n.classList.add("in");
+    n.addEventListener("transitionend", e => { if (e.target === n && e.propertyName === "translate") { n.classList.remove("rv", "in", "from-l", "from-r", "from-u"); n.style.removeProperty("--d"); } });
+  };
+  const near = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    near.unobserve(e.target);
+    show(e.target);
+  }), { threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
+  const hidden = [];
+  rise.forEach(([sel, from, gap]) => [...document.querySelectorAll(sel)].forEach((n, i) => {
+    if (!n.offsetParent) return; // 휴대폰에서 팝업으로 보여 주는 면허증 안내처럼 화면에 없는 것은 그대로 둠
+    n.classList.add("rv", from);
+    if (gap) n.style.setProperty("--d", `${i * gap}ms`);
+    hidden.push(n);
+    near.observe(n);
+  }));
+  addEventListener("beforeprint", () => hidden.forEach(n => n.classList.remove("rv")));
+
   // 프로그램: 1부와 2부를 접어 두었다가 제목 줄이 보이면 펼침. 1부가 다 펼쳐진 뒤에 2부를 살핌
   const folds = [...document.querySelectorAll("#list .part")].map(part => {
     const rows = [];
