@@ -77,8 +77,18 @@
 
   const limit = C.applyUntil ? `${C.applyUntil}T23:59:59+09:00` : C.date && `${C.date}T${C.end}:00+09:00`;
   const closed = () => C.applyClosed || (limit && Date.now() > new Date(limit).getTime());
-  const showClosed = () => { $("form").hidden = true; $("closed").hidden = false; };
-  if (closed()) showClosed();
+  // 마감되면 신청서는 그대로 보여주되 모든 칸을 회색으로 잠금
+  let locked = false;
+  const showClosed = () => {
+    locked = true;
+    $("form").classList.add("locked");
+    $("form").querySelectorAll("input, button").forEach(e => { e.disabled = true; });
+    $("send").textContent = "신청 마감";
+    $("left").textContent = "";
+    $("wait").hidden = true;
+    $("lead").hidden = true;
+    $("closed").hidden = false;
+  };
 
   // 예비자 접수: 안내를 보여주고, 안내를 본 사람의 신청에는 성함 앞에 [예비]를 붙여 구글폼에서 구분되게 함
   const SEND = C.waitlist ? "예비자로 신청하기" : "신청하기";
@@ -129,7 +139,7 @@
   // 모든 항목이 채워져야 신청하기 버튼이 켜짐. 꺼진 상태에서 누르면 비어 있는 첫 칸으로 이동하고 빈칸을 연한 빨강으로 표시
   const NAMES = { name: "성함", phone: "연락처", email: "이메일", who: "해당되는 내용", school: "출신학교", year: "연차", pharmacy: "약국명과 지역", kind: "기타 선택", school2: "학교", grade: "학년", years: "연차", reason: "직접입력", agree: "개인정보 동의" };
   const ready = () => {
-    if (sending) return;
+    if (sending || locked) return;
     const left = Object.keys(RULES).filter(id => RULES[id]()).map(id => NAMES[id]);
     const text = left.length ? `남은 항목: ${left.join(", ")}` : "";
     $("send").classList.toggle("off", !!left.length);
@@ -143,9 +153,10 @@
   $("form").addEventListener("change", ready);
   addEventListener("pageshow", () => { reveal(); ready(); });
   ready();
+  if (closed()) showClosed();
   $("form").addEventListener("submit", async e => {
     e.preventDefault();
-    if (sending) return;
+    if (sending || locked) return;
     if (closed()) { showClosed(); return; }
     const bad = Object.keys(RULES).filter(id => !mark(id, RULES[id]()));
     if (bad.length) {
