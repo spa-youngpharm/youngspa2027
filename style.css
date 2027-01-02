@@ -251,3 +251,6 @@ th,td{font-size:17px}br.mo{display:none}
 @keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(2)}}
 @media(max-width:860px){.stamp.big{top:-.3em;margin-left:.28em;font-size:clamp(29px,9.6vw,76px)}}
 @media(prefers-reduced-motion:reduce){.stamp.big{animation:none}}
+#dday,.left{border:0;border-radius:3px;background:linear-gradient(100deg,#ffe93b00 1%,#ffe93b 5%,#fff04f 94%,#ffe93b00 99%);color:var(--ink);transform:none}
+#dday{padding:1px 12px;font-size:25px;line-height:1.25}.left{padding:0 8px;font-size:14.5px;line-height:1.45}
+@media(max-width:560px){#dday{font-size:22px}.left{font-size:13.5px}}
