@@ -221,7 +221,9 @@
   // 작년 후기
   const R = $("reviews");
   C.reviews.forEach(r => {
-    const li = el("li", "", r.text);
+    const li = el("li"), t = el("div");
+    r.text.split("|").forEach((s, i) => { if (i) t.append(" ", el("br")); t.append(s); });
+    li.append(t);
     if (r.who) li.append(el("span", "", r.who));
     R.querySelector(".quotes").append(li);
   });

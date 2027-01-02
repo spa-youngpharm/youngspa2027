@@ -325,7 +325,9 @@ main{overflow-x:clip}
 #reviews .quotes{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:560px){#reviews .quotes{gap:16px 9px;padding-inline:2px}#reviews .quotes li{min-height:124px;padding:17px 7px 10px;font-size:13px;word-break:keep-all}#reviews .quotes li::before{width:42px;height:16px}}
 #mlist button.state{font-family:inherit;line-height:inherit;cursor:pointer}#mlist button.state::after{content:"";position:absolute;inset:0;border-radius:11px}#mlist button.state:focus-visible{outline:0}#mlist button.state:focus-visible::after{outline:3px solid var(--blue);outline-offset:3px}
-#reviews .quotes li{white-space:pre-line}
+#reviews .quotes li{white-space:pre-line;text-wrap:wrap;font-size:16.5px;-webkit-text-stroke:.035em}#reviews .quotes br{display:none}
+@media(max-width:1180px){#reviews .quotes br{display:inline}#reviews .quotes li{font-size:16px;padding-inline:8px}}
+@media(max-width:560px){#reviews .quotes li{padding-inline:2px;font-size:clamp(9.6px,2.95vw,14px);line-height:1.5;-webkit-text-stroke:.05em}}
 /* 당일 페이지: 강의자료 제목을 크게, 둘레에 반짝이는 별 */
 .daypage #materials .name{font-size:clamp(20px,2.6vw,30px);line-height:1.3;color:#174fb8}
 .daypage #materials h2{position:relative;display:table;margin:4px 0 12px;padding:0 .2em;font-size:clamp(50px,7vw,84px);line-height:1.15;background:linear-gradient(transparent 58%,#fff07a 58% 94%,transparent 94%)}
