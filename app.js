@@ -112,6 +112,7 @@
     const body = el("div");
     const h = el("h3", "", p.title);
     if (p.aside) h.append(" ", el("small", "", `(${p.aside})`));
+    if (p.again) h.append(" ", el("span", "again", p.again));
     body.append(h);
     if (p.desc) body.append(el("p", "desc", p.desc));
     if (p.bio) {
@@ -208,7 +209,7 @@
   C.reviews.forEach(r => {
     const li = el("li", "", r.text);
     if (r.who) li.append(el("span", "", r.who));
-    R.querySelector("ul").append(li);
+    R.querySelector(".quotes").append(li);
   });
   C.photos.forEach(f => {
     const img = el("img");
@@ -223,8 +224,11 @@
   // 지난 세미나
   if (C.past && C.past.items.length) {
     $("past").querySelector("summary").textContent = C.past.title;
-    C.past.items.forEach(([title, who]) => {
-      const li = el("li", "", title);
+    $("past").open = true;
+    C.past.items.forEach(([title, who, best]) => {
+      const li = el("li", best ? "best" : "");
+      li.append(el("b", "", title));
+      if (best) li.append(" ", el("strong", "crown", best));
       li.append(el("span", "", who));
       $("past").querySelector("ul").append(li);
     });
