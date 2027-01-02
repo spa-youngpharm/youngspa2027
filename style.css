@@ -266,7 +266,7 @@ main{overflow-x:clip}
 #top h1:has(.big.on){animation:bang .3s .29s}
 .wait-view.stamp{opacity:0}.wait-view.on.stamp{opacity:1;animation:stamp .42s .1s backwards}
 @media(prefers-reduced-motion:reduce){#top h1:has(.big){animation:none}}
-#materials{background:#d9efff;border-bottom:var(--line)}#mlist li:not(.all){background:#fff}
+#place{background:#d9efff}#materials{background:#d9efff;border-bottom:var(--line)}#mlist li:not(.all){background:#fff}
 #facts .full .end{display:inline-block;white-space:nowrap}
 .table li.shut{display:none}
 .maps .btn.on{animation:blink .6s .25s 2}@keyframes blink{0%,100%{opacity:1;background:#fff}40%,60%{opacity:.25;background:var(--yellow)}}
@@ -290,3 +290,4 @@ main{overflow-x:clip}
 #reviews .quotes li::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:24px;background:#ffffff8c;box-shadow:0 1px 2px #14213d2e;transform:translateX(-50%) rotate(-3deg)}
 #reviews .quotes li:nth-child(4n+1){--p:#fff07a;--r:-2.5deg}#reviews .quotes li:nth-child(4n+2){--p:#ffc4dc;--r:1.8deg}#reviews .quotes li:nth-child(4n+3){--p:#bdf0c4;--r:-1.2deg}#reviews .quotes li:nth-child(4n){--p:#b9e2ff;--r:2.4deg}
 @media(max-width:560px){#reviews .quotes{gap:20px 14px}#reviews .quotes li{min-height:96px;padding:18px 10px 10px;font-size:13px;line-height:1.4}#reviews .quotes li::before{top:-9px;width:54px;height:19px}}
+.daypage #materials{padding-top:38px;border-bottom:0}.daypage #materials h1{font-size:clamp(34px,5vw,52px);line-height:1.2;margin:2px 0 8px}

@@ -5,6 +5,7 @@
 - 날짜, 시간표, 연자 약력, 강의록, 신청 링크: `content.js`
 - 참가 신청: `apply.html`에서 받은 내용이 구글폼으로 전달됩니다. 마감은 `content.js`의 `applyUntil`, `applyClosed`. 구글폼의 질문이나 선택지를 바꾸면 `apply.js`도 맞춰야 합니다.
 - 작년 후기와 사진: `content.js`의 `reviews`, `photos`
+- 당일용 페이지 `day.html`: 맨 위에 강의자료가 있는 페이지. `index.html`을 고친 뒤 `python3 tools/make_day.py`로 다시 만듭니다(직접 고치지 않음). 첫 페이지에는 강의자료가 나오지 않습니다.
 - 강의자료: `tools/lock.html`을 열어 PDF를 암호로 잠근 뒤 `.lock` 파일만 `files/`에 올리고, `content.js`의 `file`에 주소를 적습니다. 원본 PDF와 암호는 저장소에 올리지 마세요.
 - 후원사 로고: 파일은 `img/sponsors/`, 목록은 `content.js`의 `sponsors`
 - 회원 혜택, 신고 안내 문구: `index.html`

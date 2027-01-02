@@ -10,7 +10,7 @@
 
   // 날짜: 한국 시간 기준
   const DAY = 86400000;
-  let dateText = "날짜 추후 안내", over = false;
+  let dateText = "날짜 추후 안내", over = false, dday = "";
   if (C.date) {
     const [y, m, d] = C.date.split("-").map(Number);
     const event = Date.UTC(y, m - 1, d);
@@ -18,8 +18,8 @@
     over = Date.now() > new Date(`${C.date}T${C.end}:00+09:00`).getTime();
     const today = Math.floor((Date.now() + 9 * 3600000) / DAY) * DAY;
     const left = Math.round((event - today) / DAY);
-    $("dday").textContent = over ? "종료" : left ? `D-${left}` : "D-DAY";
-    $("dday").hidden = false;
+    dday = over ? "종료" : left ? `D-${left}` : "D-DAY";
+    if ($("dday")) { $("dday").textContent = dday; $("dday").hidden = false; }
   }
 
   // 링크: 비어 있으면 숨기고, 행사가 끝나면 신청 버튼도 숨김
@@ -44,7 +44,8 @@
   $("soonclose").onclick = () => $("soon").close();
   $("soon").addEventListener("click", e => { if (e.target === $("soon")) $("soon").close(); });
 
-  // 약봉투
+  // 약봉투 (당일용 페이지 day.html에는 없음)
+  if ($("facts")) {
   const fact = (name, main, extra) => {
     if (!main) return;
     const dd = el("dd");
@@ -53,7 +54,7 @@
     $("facts").append(el("dt", "", name), dd);
   };
   fact("일시", dateText, `${C.start} ~ ${C.end} (접수 ${C.doors}부터)`);
-  if (C.date) $("facts").lastChild.querySelector("b").after(" ", el("small", "left", $("dday").textContent));
+  if (C.date) $("facts").lastChild.querySelector("b").after(" ", el("small", "left", dday));
   fact("장소", C.place);
   fact("대상", C.target);
   const full = C.applyClosed || (C.applyUntil && Date.now() > new Date(`${C.applyUntil}T23:59:59+09:00`).getTime());
@@ -92,6 +93,9 @@
   fact("비용", C.fee && `참가비 ${C.fee}`);
   if (C.fee) $("facts").lastChild.className = "free";
   fact("제공", C.gift);
+  $("tel").textContent = C.tel;
+  $("tel").href = "tel:" + C.tel.replace(/\D/g, "");
+  }
 
   // 프로그램
   $("when").textContent = `${dateText} ${C.start} ~ ${C.end}`;
@@ -147,7 +151,8 @@
   lic.addEventListener("click", e => { if (e.target === lic) lic.close(); });
   lic.addEventListener("close", () => licopen.after(licbox));
 
-  // 강의자료: 행사 당일 정해진 시간에만 받기 버튼을 보여줌
+  // 강의자료 (당일용 페이지 day.html에만 있음): 행사 당일 정해진 시간에만 받기 버튼을 보여줌
+  if ($("mlist")) {
   const M = C.materials, at = t => new Date(`${C.date}T${t}:00+09:00`).getTime();
   const phase = !C.date || Date.now() < at(M.from) ? "before" : Date.now() > at(M.to) + 59999 ? "after" : "open";
   $("mwhen").textContent = C.date ? `${dateText} ${M.from}부터 ${M.to}까지` : "";
@@ -203,6 +208,7 @@
     }
     $("lockgo").disabled = false;
   };
+  }
 
   // 작년 후기
   const R = $("reviews");
@@ -255,6 +261,4 @@
   const q = encodeURIComponent(C.address);
   $("naver").href = `https://map.naver.com/p/search/${q}`;
   $("kakao").href = `https://map.kakao.com/?q=${q}`;
-  $("tel").textContent = C.tel;
-  $("tel").href = "tel:" + C.tel.replace(/\D/g, "");
 }
