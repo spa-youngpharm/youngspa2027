@@ -248,7 +248,7 @@ th,td{font-size:17px}br.mo{display:none}
 .stamp{display:inline-block;margin:-9px 0 -9px 10px;padding:5px 13px 3px;border:3px solid #d0281e;border-radius:9px;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #d0281e;background:#fff;color:#d0281e;font:400 25px/1.15 Jua,sans-serif;white-space:nowrap;transform:rotate(-7deg);vertical-align:middle;position:relative}
 @media(max-width:340px){.stamp{margin-left:6px;padding-inline:9px;font-size:21px}}
 #top h1{position:relative;width:max-content;max-width:100%}
-.stamp.big{position:absolute;left:50%;top:47%;margin:0;padding:.2em .36em .12em;border:.085em solid #e0241a;border-radius:.2em;background:none;box-shadow:none;outline:.03em solid #e0241a;outline-offset:-.17em;color:#e0241a;font-size:clamp(58px,6.6vw,86px);line-height:1.1;transform:translate(-50%,-50%) rotate(-10deg);opacity:.9;pointer-events:none;animation:stamp .38s .25s cubic-bezier(.2,.9,.3,1) backwards}
+.stamp.big{position:absolute;left:50%;top:47%;margin:0;padding:.2em .36em .12em;border:.085em solid #e0241a;border-radius:.2em;background:none;box-shadow:none;outline:.03em solid #e0241a;outline-offset:-.17em;color:#e0241a;font-size:clamp(58px,6.6vw,86px);line-height:1.1;transform:translate(-50%,-50%) rotate(-10deg);opacity:.6;pointer-events:none;animation:stamp .38s .25s cubic-bezier(.2,.9,.3,1) backwards}
 @keyframes stamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-16deg) scale(2)}}
 @media(max-width:860px){#top h1{margin-inline:auto}.stamp.big{font-size:clamp(44px,14.5vw,110px)}}
 @media(prefers-reduced-motion:reduce){.stamp.big{animation:none}}
