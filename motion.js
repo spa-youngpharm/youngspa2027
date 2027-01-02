@@ -29,27 +29,25 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
       .then(() => big.classList.add("on"));
   }
 
-  // "이것만은 꼭 챙기세요"부터 아래: 스크롤하면 옆이나 아래에서 천천히 나타남. [대상, 방향, 여러 개일 때 간격(ms)]
+  // 첫 화면 아래 전체: 스크롤하면 내용이 살짝 떠오르며 서서히 나타남. [대상, 여러 개일 때 간격(ms)]
   const rise = [
-    ["#start h2, #start .mid, .perks h2, .joinhead > div, #sponsors h2", "from-l"],
-    [".steps li", "from-l", 130], ["#licopen", "from-u"], ["#licbox", "from-u"], ["#start table", "from-r"], [".edu", "from-l"], [".onestop", "from-r"],
-    [".guardtext > *", "from-l", 90], [".guardart", "from-r"],
-    [".blister", "from-u"],
-    [".joinhead img", "from-r"], [".rooms .chat:first-child", "from-l"], [".rooms .chat:last-child", "from-r"], ["#sponsors li", "from-u", 90]
+    ["#program > *:not(.sub), #program > .sub, #reviews > *:not(.score, .quotes), #start > *:not(.steps), .perks > *, .joinhead > *, #sponsors h2"],
+    ["#place > div > *"], ["#place .map"], [".guardtext > *"], [".guardart"],
+    [".score li", 110], [".quotes li", 110], [".steps li", 110], [".rooms .chat", 110], ["#sponsors li", 110]
   ];
   const show = n => {
     n.classList.add("in");
-    n.addEventListener("transitionend", e => { if (e.target === n && e.propertyName === "translate") { n.classList.remove("rv", "in", "from-l", "from-r", "from-u"); n.style.removeProperty("--d"); } });
+    n.addEventListener("transitionend", e => { if (e.target === n && e.propertyName === "translate") { n.classList.remove("rv", "in"); n.style.removeProperty("--d"); } });
   };
   const near = new IntersectionObserver(list => list.forEach(e => {
     if (!e.isIntersecting) return;
     near.unobserve(e.target);
     show(e.target);
-  }), { threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
+  }), { threshold: 0.08, rootMargin: "0px 0px -9% 0px" });
   const hidden = [];
-  rise.forEach(([sel, from, gap]) => [...document.querySelectorAll(sel)].forEach((n, i) => {
+  rise.forEach(([sel, gap]) => [...document.querySelectorAll(sel)].forEach((n, i) => {
     if (!n.offsetParent) return; // 휴대폰에서 팝업으로 보여 주는 면허증 안내처럼 화면에 없는 것은 그대로 둠
-    n.classList.add("rv", from);
+    n.classList.add("rv");
     if (gap) n.style.setProperty("--d", `${i * gap}ms`);
     hidden.push(n);
     near.observe(n);
